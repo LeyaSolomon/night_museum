@@ -43,7 +43,7 @@ addEventListener('resize', setUnit);
 
 /* ---------- текст «О Ночи музеев» по строкам ---------- */
 const leads = $$('.lead');
-leads.forEach(p => { p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); });
+leads.forEach(p => { p.innerHTML = p.textContent.trim().split(/[ \t\r\n]+/).map(w => `<span>${w}</span>`).join(' '); });
 function markLines() {
   leads.forEach(p => {
     let line = -1, last = -1;
@@ -137,10 +137,12 @@ function point(e) {
 // на компьютере луч идёт за курсором по всему блоку, на телефоне — за пальцем по картине
 quiz.addEventListener('pointermove', e => { if (!phone.matches || art.contains(e.target)) point(e); });
 art.addEventListener('pointerdown', point);
+// подсказка исчезает, как только палец коснулся картины (до следующей картины)
+art.addEventListener('pointerdown', () => quiz.classList.add('touched'));
 
 function show(i) {
   const p = PAINTINGS[current = i];
-  quiz.classList.remove('solved');
+  quiz.classList.remove('solved', 'touched');
   quiz.style.setProperty('--beam', `var(--${p.color})`);
   const dim = $('.art-dim', art);
   dim.src = `assets/${p.img}-dim.webp`;
