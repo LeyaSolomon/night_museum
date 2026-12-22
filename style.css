@@ -93,20 +93,17 @@ section, header, footer { position: relative; }
 
 /* ---------- 4. год назад ---------- */
 .year { height: calc(1752 * var(--u)); background: var(--dark); color: #fff; }
-.year .title { top: calc(110 * var(--u)); }
+.year .title { top: calc(105 * var(--u)); }
 .year .cap img { height: calc(73 * var(--u)); margin-top: calc(-4 * var(--u)); }
-.year .cap .beam { left: calc(var(--x) * var(--u) * -1); right: auto; width: calc(243 * var(--u)); }
+.year .cap .beam { left: calc(var(--x) * var(--u) * -1); right: auto; width: calc(241 * var(--u)); }
 .stat { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(354 * var(--u)); }
 .photo { position: relative; height: calc(var(--h) * var(--u)); overflow: hidden; background: var(--dark); isolation: isolate; }
 .photo img, .photo i { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.photo i { transition: opacity .3s; }
 .photo .tint { background: var(--c); mix-blend-mode: multiply; }
 .photo .dark { background: var(--dark); mix-blend-mode: lighten; }
 .photo .fade { height: 50%; bottom: auto; background: linear-gradient(var(--dark), transparent); }
 .photo b { position: absolute; left: calc(20 * var(--u)); bottom: calc(16 * var(--u)); font-weight: 600; font-size: calc(76 * var(--u)); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .stat figcaption { padding: calc(16 * var(--u)) calc(22 * var(--u)) 0; font-size: calc(20 * var(--u)); }
-@media (hover: hover) { .stat:hover .tint, .stat:hover .dark { opacity: 0; } }
-.stat.clear .tint, .stat.clear .dark { opacity: 0; }
 .shots { position: absolute; left: 0; right: 0; top: calc(940 * var(--u)); height: calc(712 * var(--u)); }
 .shot { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(668 * var(--u)); height: calc(352 * var(--u)); overflow: hidden; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
@@ -161,7 +158,7 @@ section, header, footer { position: relative; }
 .info h3 ~ p { font-size: calc(20 * var(--u)); }
 .info > * { animation: appear .4s .3s both; }
 .answers { position: absolute; z-index: 1; left: calc(48 * var(--u)); top: calc(636 * var(--u)); display: flex; gap: calc(8 * var(--u)); }
-.answers button { display: flex; align-items: center; justify-content: space-between; width: calc(333 * var(--u)); height: calc(88 * var(--u)); padding: 0 calc(24 * var(--u)); border: calc(1.5 * var(--u)) solid #fff; font-weight: 600; font-size: calc(22 * var(--u)); text-align: left; transition: background-color .2s, opacity .3s, color .25s; }
+.answers button { display: flex; align-items: center; justify-content: space-between; width: calc(333 * var(--u)); height: calc(88 * var(--u)); padding: 0 calc(20 * var(--u)); border: calc(1.5 * var(--u)) solid #fff; white-space: nowrap; font-weight: 600; font-size: calc(24 * var(--u)); text-align: left; transition: background-color .2s, opacity .3s, color .25s; }
 @media (hover: hover) { .answers button:hover:not(:disabled) { background: #ffffff26; } }
 .quiz.solved .answers button { background: #14121fb3; opacity: .6; cursor: default; }
 .quiz.solved .answers button.right { background: var(--lime); border-color: var(--lime); color: var(--dark); opacity: 1; }
@@ -173,9 +170,9 @@ section, header, footer { position: relative; }
 @keyframes appear { from { opacity: 0; } }
 
 /* ---------- 7. вопросы ---------- */
-.faq { background: var(--lime); padding: calc(100 * var(--u)) 0 calc(74 * var(--u)); }
+.faq { background: var(--lime); padding: calc(50 * var(--u)) 0 calc(24 * var(--u)); }
 .faq .title, .org .title, .partners .title { top: 0; }
-.list { margin: calc(63 * var(--u)) 0 0 calc(362 * var(--u)); width: calc(1030 * var(--u)); }
+.list { margin: calc(68 * var(--u)) 0 0 calc(362 * var(--u)); width: calc(1030 * var(--u)); }
 .qa { border-top: calc(1.5 * var(--u)) solid var(--dark); }
 .qa button { display: flex; width: 100%; justify-content: space-between; align-items: center; text-align: left; padding: calc(22 * var(--u)) 0 calc(24 * var(--u)); font-size: calc(26 * var(--u)); font-weight: 600; transition: padding .35s var(--ease); }
 .qa.open button { padding-bottom: calc(12 * var(--u)); }
@@ -232,11 +229,11 @@ form.invalid .error { visibility: visible; }
 
 /* ---------- 10. партнёры ---------- */
 .partners { height: calc(536 * var(--u)); padding-top: calc(93 * var(--u)); }
-.logos a { position: absolute; top: calc(223 * var(--u)); width: calc(250 * var(--u)); transition: transform .2s; }
+.logos a { position: absolute; top: calc(250.5 * var(--u)); width: calc(250 * var(--u)); transition: transform .2s; }
 .logos img { width: 100%; }
-.logos .ok { left: calc(234 * var(--u)); }
-.logos .ministry { left: calc(574 * var(--u)); top: calc(200 * var(--u)); width: calc(295 * var(--u)); }
-.logos .vk { left: calc(959 * var(--u)); }
+.logos .ok { left: calc(232 * var(--u)); }
+.logos .ministry { left: calc(572 * var(--u)); top: calc(228 * var(--u)); width: calc(295 * var(--u)); }
+.logos .vk { left: calc(957 * var(--u)); }
 @media (hover: hover) { .logos a:hover { transform: scale(1.04); } }
 
 /* ---------- 11. контакты ---------- */
@@ -294,8 +291,6 @@ form.invalid .error { visibility: visible; }
 .js .rays.in .ray { clip-path: inset(-30px 0 0 0); transition: clip-path .6s var(--ease) calc(var(--i) * .05s), height .25s var(--ease); }
 .js .rays.in .count { opacity: 1; transition: opacity .2s calc(var(--i) * .05s + .6s); }
 
-.js .stat .photo { clip-path: inset(0 0 100% 0); }
-.js .stat.in .photo { clip-path: inset(0); transition: clip-path var(--d) var(--ease); }
 .js .shot { opacity: 0; }
 .js .shots.in .shot { opacity: 1; transition: opacity .4s; }
 .js .shots.in .shot:nth-child(n+3) { transition-delay: .4s; }
@@ -385,7 +380,6 @@ form.invalid .error { visibility: visible; }
   .photo { height: calc(var(--mh) * var(--u)); }
   .photo b { left: calc(12 * var(--u)); bottom: calc(12 * var(--u)); font-size: calc(42 * var(--u)); }
   .stat figcaption { padding: calc(10 * var(--u)) calc(14 * var(--u)) 0; font-size: calc(15 * var(--u)); }
-  .js .stat .photo { transition-duration: .7s; }
   .shots { top: calc(834 * var(--u)); height: calc(200 * var(--u)); display: flex; gap: calc(8 * var(--u)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 calc(16 * var(--u)); padding: 0 calc(16 * var(--u)); scrollbar-width: none; }
   .shot { position: relative; left: 0; top: 0; flex: none; width: calc(300 * var(--u)); height: calc(200 * var(--u)); scroll-snap-align: start; }
   .js .shot { opacity: 1; }

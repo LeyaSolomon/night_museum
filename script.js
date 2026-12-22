@@ -5,6 +5,7 @@
 // Картины для блока «Случайный экспонат». right — номер верного ответа (0, 1 или 2).
 // h и top подгоняют положение картины в рамке (из макета Figma).
 const PAINTINGS = [
+  { img: 'quiz-oak', color: 'lime', h: 100, top: 0, title: '«Срубленный дуб»', by: 'Иван Шишкин.', museum: '', answers: ['Исаак Левитан', 'Иван Шишкин', 'Виктор Васнецов'], right: 1 },
   { img: 'quiz-morning', color: 'lime', h: 121.89, top: -21.94, title: '«Утро в сосновом лесу»', by: 'Иван Шишкин и Константин Савицкий, 1889.', museum: 'Третьяковская галерея, Москва', answers: ['Исаак Левитан', 'Шишкин и Савицкий', 'Алексей Саврасов'], right: 1 },
   { img: 'quiz-wave', color: 'purple', h: 122.42, top: -14.69, title: '«Девятый вал»', by: 'Иван Айвазовский, 1850.', museum: 'Русский музей, Санкт-Петербург', answers: ['Иван Айвазовский', 'Архип Куинджи', 'Алексей Боголюбов'], right: 0 },
   { img: 'quiz-morozova', color: 'pink', h: 121.83, top: -12.18, title: '«Боярыня Морозова»', by: 'Василий Суриков, 1887.', museum: 'Третьяковская галерея, Москва', answers: ['Илья Репин', 'Виктор Васнецов', 'Василий Суриков'], right: 2 },
@@ -115,12 +116,6 @@ async function swapFont(cap) {
   delete cap.dataset.busy;
 }
 $$('.rubric h3').forEach(h => h.addEventListener('mouseenter', () => swapFont($('.cap', h))));
-
-/* ---------- фото «год назад»: на телефоне плёнка уходит в центре экрана ---------- */
-const centre = new IntersectionObserver(entries => entries.forEach(e => {
-  e.target.classList.toggle('clear', phone.matches && e.isIntersecting);
-}), { rootMargin: '-42% 0px -42% 0px' });
-$$('.stat').forEach(s => centre.observe(s));
 
 /* ---------- меню на телефоне ---------- */
 const menu = $('#menu'), burger = $('.burger');
