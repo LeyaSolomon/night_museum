@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ночь музеев — 16 мая 2027</title>
   <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=4">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <div class="page">
+
+    <!-- Навигация: всегда сверху -->
+    <div class="topbar">
+      <a class="logo" href="https://www.culture.ru/">КУЛЬТУРА.РФ</a>
+      <nav class="nav"><a href="#cities">Города</a><a href="#materials">Материалы</a><a href="#faq">Вопросы</a><a href="#org">Организаторам</a></nav>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><img src="assets/burger.svg" alt=""></button>
+    </div>
 
     <!-- ===== 1. Первый экран ===== -->
     <header class="hero anim">
@@ -19,9 +26,6 @@
       <div class="col" style="--i:2;--n:0;--c:var(--orange);--h:530;--mh:455"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-ch-mob.svg"><img src="assets/hero-ch.svg" alt=""></picture></div></div>
       <div class="col" style="--i:3;--n:2;--c:var(--purple);--h:655;--mh:545"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-soft-mob.svg"><img src="assets/hero-soft.svg" alt=""></picture></div></div>
       <p class="museums">музеев</p>
-      <a class="logo" href="https://www.culture.ru/">КУЛЬТУРА.РФ</a>
-      <nav class="nav"><a href="#cities">Города</a><a href="#cities">Афиша</a><a href="#materials">Материалы</a><a href="#faq">Вопросы</a><a href="#org">Организаторам</a></nav>
-      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><img src="assets/burger.svg" alt=""></button>
       <p class="date">16 мая 2027</p>
       <a class="btn lime find" href="#cities">Найти свой город</a>
     </header>
@@ -45,6 +49,7 @@
         <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-about.svg" alt=""></span><span class="rest" aria-hidden="true">очи музеев</span>
       </h2>
       <p class="lead anim">Раз в год музеи, галереи и другие культурные пространства открываются вечером и ночью и готовят специальную программу.</p>
+      <p class="lead second anim">Всероссийская акция «Ночь музеев» пройдет в этом году 16 мая с темой — «Города», что перекликается с проведением в России Года Географии.</p>
     </section>
 
     <!-- ===== 3. Какие города участвуют ===== -->

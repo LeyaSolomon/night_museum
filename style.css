@@ -48,6 +48,12 @@ section, header, footer { position: relative; }
 .font-mono { font-family: "Courier New", monospace; font-weight: 700; }
 .swap { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; line-height: 1; }
 
+/* ---------- навигация, закреплена сверху ---------- */
+.topbar { position: fixed; z-index: 10; top: 0; left: 50%; transform: translateX(-50%); width: calc(1440 * var(--u)); height: calc(73 * var(--u)); background: var(--lime); }
+.topbar .logo { color: var(--dark); }
+.topbar .nav { right: calc(76 * var(--u)); color: var(--dark); }
+section[id] { scroll-margin-top: calc(73 * var(--u)); }
+
 /* ---------- 1. первый экран и подвал: колонки с буквами ---------- */
 .hero { height: calc(852 * var(--u)); background: var(--dark); color: #fff; overflow: hidden; }
 .col { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 362 * var(--u)); width: calc(354 * var(--u)); transition: transform .25s var(--ease); }
@@ -65,9 +71,10 @@ section, header, footer { position: relative; }
 .find:hover { background: #fff; }
 
 /* ---------- 2. о Ночи музеев ---------- */
-.about { height: calc(467 * var(--u)); }
+.about { height: calc(697 * var(--u)); }
 .about .title { top: calc(87 * var(--u)); }
 .lead { position: absolute; left: calc(424 * var(--u)); top: calc(234 * var(--u)); width: calc(855 * var(--u)); font-size: calc(36 * var(--u)); line-height: 1.25; letter-spacing: -.02em; }
+.lead.second { top: calc(447 * var(--u)); width: calc(949 * var(--u)); }
 .lead span { display: inline-block; }
 
 /* ---------- 3. города ---------- */
@@ -339,6 +346,12 @@ form.invalid .error { visibility: visible; }
   .hero .museums { left: calc(197 * var(--u)); top: calc(453 * var(--u)); font-size: calc(24.3 * var(--u)); }
   .logo { left: calc(16 * var(--u)); top: calc(20 * var(--u)); font-size: calc(16 * var(--u)); }
   .nav { display: none; }
+  .topbar { width: calc(390 * var(--u)); height: calc(62 * var(--u)); transition: background-color .25s; }
+  /* в самом верху шапка прозрачная, как в макете, при прокрутке — салатовая */
+  .topbar:not(.scrolled) { background: transparent; }
+  .topbar:not(.scrolled) .logo { color: #fff; }
+  .topbar.scrolled .burger img { filter: brightness(0); }
+  section[id] { scroll-margin-top: calc(62 * var(--u)); }
   .burger { display: block; position: absolute; z-index: 2; right: calc(10 * var(--u)); top: calc(15 * var(--u)); padding: calc(6 * var(--u)); }
   .burger img { width: calc(28 * var(--u)); }
   .date { left: calc(14 * var(--u)); top: calc(620 * var(--u)); font-size: calc(44 * var(--u)); }
@@ -363,6 +376,7 @@ form.invalid .error { visibility: visible; }
   .about { height: auto; padding-bottom: calc(40 * var(--u)); }
   .about .title { top: 0; margin-top: calc(56 * var(--u)); }
   .lead { position: static; width: auto; margin: calc(26 * var(--u)) calc(16 * var(--u)) 0; font-size: calc(20 * var(--u)); }
+  .lead.second { width: auto; margin-top: calc(20 * var(--u)); }
   .js .lead span { transform: none; }
   .js .lead.in span { transition-delay: 0s; }
 

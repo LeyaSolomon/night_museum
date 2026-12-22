@@ -41,13 +41,15 @@ setUnit();
 addEventListener('resize', setUnit);
 
 /* ---------- текст «О Ночи музеев» по строкам ---------- */
-const lead = $('.lead');
-lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+const leads = $$('.lead');
+leads.forEach(p => { p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); });
 function markLines() {
-  let line = -1, last = -1;
-  $$('span', lead).forEach(s => {
-    if (s.offsetTop !== last) { last = s.offsetTop; line++; }
-    s.style.setProperty('--line', line);
+  leads.forEach(p => {
+    let line = -1, last = -1;
+    $$('span', p).forEach(s => {
+      if (s.offsetTop !== last) { last = s.offsetTop; line++; }
+      s.style.setProperty('--line', line);
+    });
   });
 }
 document.fonts.ready.then(markLines);
@@ -116,6 +118,12 @@ async function swapFont(cap) {
   delete cap.dataset.busy;
 }
 $$('.rubric h3').forEach(h => h.addEventListener('mouseenter', () => swapFont($('.cap', h))));
+
+/* ---------- навигация: на телефоне получает фон после прокрутки ---------- */
+const topbar = $('.topbar');
+const onScroll = () => topbar.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 /* ---------- меню на телефоне ---------- */
 const menu = $('#menu'), burger = $('.burger');
