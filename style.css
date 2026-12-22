@@ -47,7 +47,6 @@ section, header, footer { position: relative; }
 .font-serif { font-family: Georgia, serif; font-weight: 700; }
 .font-script { font-family: "Brush Script MT", cursive; }
 .font-mono { font-family: "Courier New", monospace; font-weight: 700; }
-.swap { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; line-height: 1; }
 
 /* ---------- навигация, закреплена сверху ---------- */
 .topbar { position: fixed; z-index: 10; top: 0; left: 50%; transform: translateX(-50%); width: calc(1440 * var(--u)); height: calc(73 * var(--u)); background: var(--lime); }

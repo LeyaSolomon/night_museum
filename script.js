@@ -74,7 +74,6 @@ document.fonts.ready.then(() => {
     onSeen(el, () => {
       el.classList.add('in');
       if (el.matches('.stat')) countUp($('b', el));
-      if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
       if (el.matches('.quiz')) preload(1);
     }, share);
   });
@@ -91,25 +90,6 @@ function countUp(b) {
     if (t < 1) requestAnimationFrame(step);
   })(start);
 }
-
-// первая буква рубрики быстро меняет три шрифта
-async function swapFont(cap) {
-  if (calm || cap.dataset.busy) return;
-  cap.dataset.busy = 1;
-  const img = $('img', cap), ch = cap.closest('h3').getAttribute('aria-label')[0];
-  const span = document.createElement('span');
-  cap.append(span);
-  img.style.visibility = 'hidden';
-  for (const f of ['font-serif', 'font-script', 'font-mono']) {
-    span.className = 'swap ' + f;
-    span.textContent = ch;
-    await wait(100);
-  }
-  span.remove();
-  img.style.visibility = '';
-  delete cap.dataset.busy;
-}
-$$('.rubric h3').forEach(h => h.addEventListener('mouseenter', () => swapFont($('.cap', h))));
 
 /* ---------- навигация: на телефоне получает фон после прокрутки ---------- */
 const topbar = $('.topbar');
