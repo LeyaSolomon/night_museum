@@ -72,33 +72,11 @@ document.fonts.ready.then(() => {
     const share = el.classList.contains('footer') && phone.matches ? .5 : .25;
     onSeen(el, () => {
       el.classList.add('in');
-      if (el.matches('.stat')) countUp($('b', el));
       if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
       if (el.matches('.quiz')) startQuiz();
-      if (el.matches('.rays') && phone.matches) nudge(el);
     }, share);
   });
 });
-
-function countUp(b) {
-  if (calm) return;
-  const end = +b.dataset.count, start = performance.now();
-  const fmt = n => end > 9999 ? n.toLocaleString('ru-RU') : String(n);
-  (function step(now) {
-    const t = Math.min((now - start) / 1200, 1);
-    b.textContent = fmt(Math.round(end * (1 - (1 - t) ** 3)));
-    if (t < 1) requestAnimationFrame(step);
-  })(start);
-}
-
-// подсказка, что список городов листается
-async function nudge(el) {
-  if (calm) return;
-  await wait(1100);
-  el.scrollBy({ left: 40, behavior: 'smooth' });
-  await wait(350);
-  el.scrollBy({ left: -40, behavior: 'smooth' });
-}
 
 // первая буква рубрики быстро меняет три шрифта
 async function swapFont(cap) {
@@ -144,7 +122,7 @@ $('.search').addEventListener('input', e => {
   rays.classList.toggle('filtering', !!q);
   $$('.city', rays).forEach(c => c.classList.toggle('match', !!q && norm(c.dataset.city).startsWith(q)));
   const first = $('.match', rays);
-  if (first && phone.matches) rays.scrollTo({ left: first.offsetLeft - 16, behavior: 'smooth' });
+  if (first && phone.matches) rays.scrollTo({ left: first.offsetLeft - 16 });
 });
 
 /* ---------- случайный экспонат ---------- */
