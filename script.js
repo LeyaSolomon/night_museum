@@ -1,0 +1,337 @@
+/* ============================================================
+   ДАННЫЕ — их удобно менять
+   ============================================================ */
+
+// Картины для блока «Случайный экспонат». right — номер верного ответа (0, 1 или 2).
+// h и top подгоняют положение картины в рамке (из макета Figma).
+const PAINTINGS = [
+  { img: 'quiz-morning', color: 'lime', h: 121.89, top: -21.94, title: '«Утро в сосновом лесу»', by: 'Иван Шишкин и Константин Савицкий, 1889.', museum: 'Третьяковская галерея, Москва', answers: ['Исаак Левитан', 'Шишкин и Савицкий', 'Алексей Саврасов'], right: 1 },
+  { img: 'quiz-wave', color: 'purple', h: 122.42, top: -14.69, title: '«Девятый вал»', by: 'Иван Айвазовский, 1850.', museum: 'Русский музей, Санкт-Петербург', answers: ['Иван Айвазовский', 'Архип Куинджи', 'Алексей Боголюбов'], right: 0 },
+  { img: 'quiz-morozova', color: 'pink', h: 121.83, top: -12.18, title: '«Боярыня Морозова»', by: 'Василий Суриков, 1887.', museum: 'Третьяковская галерея, Москва', answers: ['Илья Репин', 'Виктор Васнецов', 'Василий Суриков'], right: 2 },
+  { img: 'quiz-son', color: 'lime', h: 146.19, top: -8.77, title: '«Возвращение блудного сына»', by: 'Рембрандт ван Рейн, около 1668.', museum: 'Эрмитаж, Санкт-Петербург', answers: ['Питер Пауль Рубенс', 'Рембрандт', 'Караваджо'], right: 1 },
+  { img: 'quiz-barge', color: 'orange', h: 149.56, top: -22.43, title: '«Бурлаки на Волге»', by: 'Илья Репин, 1870–1873.', museum: 'Русский музей, Санкт-Петербург', answers: ['Илья Репин', 'Василий Перов', 'Иван Крамской'], right: 0 },
+  { img: 'quiz-bogatyrs', color: 'lime', h: 118.78, top: 0, title: '«Богатыри»', by: 'Виктор Васнецов, 1881–1898.', museum: 'Третьяковская галерея, Москва', answers: ['Михаил Врубель', 'Николай Рерих', 'Виктор Васнецов'], right: 2 },
+  { img: 'quiz-pompeii', color: 'purple', h: 127.8, top: -19.17, title: '«Последний день Помпеи»', by: 'Карл Брюллов, 1833.', museum: 'Русский музей, Санкт-Петербург', answers: ['Фёдор Бруни', 'Карл Брюллов', 'Александр Иванов'], right: 1 },
+];
+
+// Список городов в форме «Напомнить о ночи»
+const CITIES = ['Архангельск', 'Барнаул', 'Екатеринбург', 'Казань', 'Краснодар', 'Москва', 'Новосибирск', 'Омск', 'Санкт-Петербург'];
+
+/* ============================================================ */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const phone = matchMedia('(max-width: 899px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+const norm = s => s.trim().toLowerCase().replace(/ё/g, 'е');
+
+// один «пиксель макета» без учёта полосы прокрутки
+function setUnit() {
+  const w = root.clientWidth;
+  root.style.setProperty('--u', (phone.matches ? Math.min(w / 390, 1.6) : w / 1440) + 'px');
+}
+setUnit();
+addEventListener('resize', setUnit);
+
+/* ---------- текст «О Ночи музеев» по строкам ---------- */
+const lead = $('.lead');
+lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+function markLines() {
+  let line = -1, last = -1;
+  $$('span', lead).forEach(s => {
+    if (s.offsetTop !== last) { last = s.offsetTop; line++; }
+    s.style.setProperty('--line', line);
+  });
+}
+document.fonts.ready.then(markLines);
+
+/* ---------- запуск анимаций: когда видна четверть блока, один раз ---------- */
+if (!calm) root.classList.add('js');
+
+function onSeen(el, fn, share = .25) {
+  const io = new IntersectionObserver(([e]) => {
+    // очень высокие блоки: достаточно, чтобы они заняли четверть экрана
+    if (e.intersectionRatio >= share || e.intersectionRect.height >= innerHeight * share) {
+      io.disconnect();
+      fn();
+    }
+  }, { threshold: [0, .05, .1, .15, .2, .25, .5] });
+  io.observe(el);
+}
+document.fonts.ready.then(() => {
+  $$('.anim').forEach(el => {
+    const share = el.classList.contains('footer') && phone.matches ? .5 : .25;
+    onSeen(el, () => {
+      el.classList.add('in');
+      if (el.matches('.stat')) countUp($('b', el));
+      if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
+      if (el.matches('.quiz')) startQuiz();
+      if (el.matches('.rays') && phone.matches) nudge(el);
+    }, share);
+  });
+});
+
+function countUp(b) {
+  if (calm) return;
+  const end = +b.dataset.count, start = performance.now();
+  const fmt = n => end > 9999 ? n.toLocaleString('ru-RU') : String(n);
+  (function step(now) {
+    const t = Math.min((now - start) / 1200, 1);
+    b.textContent = fmt(Math.round(end * (1 - (1 - t) ** 3)));
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+// подсказка, что список городов листается
+async function nudge(el) {
+  if (calm) return;
+  await wait(1100);
+  el.scrollBy({ left: 40, behavior: 'smooth' });
+  await wait(350);
+  el.scrollBy({ left: -40, behavior: 'smooth' });
+}
+
+// первая буква рубрики быстро меняет три шрифта
+async function swapFont(cap) {
+  if (calm || cap.dataset.busy) return;
+  cap.dataset.busy = 1;
+  const img = $('img', cap), ch = cap.closest('h3').getAttribute('aria-label')[0];
+  const span = document.createElement('span');
+  cap.append(span);
+  img.style.visibility = 'hidden';
+  for (const f of ['font-serif', 'font-script', 'font-mono']) {
+    span.className = 'swap ' + f;
+    span.textContent = ch;
+    await wait(100);
+  }
+  span.remove();
+  img.style.visibility = '';
+  delete cap.dataset.busy;
+}
+$$('.rubric h3').forEach(h => h.addEventListener('mouseenter', () => swapFont($('.cap', h))));
+
+/* ---------- фото «год назад»: на телефоне плёнка уходит в центре экрана ---------- */
+const centre = new IntersectionObserver(entries => entries.forEach(e => {
+  e.target.classList.toggle('clear', phone.matches && e.isIntersecting);
+}), { rootMargin: '-42% 0px -42% 0px' });
+$$('.stat').forEach(s => centre.observe(s));
+
+/* ---------- меню на телефоне ---------- */
+const menu = $('#menu'), burger = $('.burger');
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  menu.inert = !open;
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => toggleMenu(true));
+$('.close', menu).addEventListener('click', () => toggleMenu(false));
+$$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+/* ---------- поиск по городам ---------- */
+const rays = $('.rays');
+$('.search').addEventListener('input', e => {
+  const q = norm(e.target.value);
+  rays.classList.toggle('filtering', !!q);
+  $$('.city', rays).forEach(c => c.classList.toggle('match', !!q && norm(c.dataset.city).startsWith(q)));
+  const first = $('.match', rays);
+  if (first && phone.matches) rays.scrollTo({ left: first.offsetLeft - 16, behavior: 'smooth' });
+});
+
+/* ---------- случайный экспонат ---------- */
+const quiz = $('.quiz'), art = $('.art'), light = $('.light'), info = $('.info');
+const HINT = 'Ведите луч по картине<br>и угадайте, кто её написал';
+let current = 0, x = null, target = null, frame = 0, touched = false;
+
+// положение луча: доля ширины картины (0…1) — его центр
+function place(centreAt) {
+  const w = phone.matches ? .328 : .246;
+  const left = Math.max(0, Math.min(1 - w, centreAt - w / 2));
+  light.style.setProperty('--l', left * 100 + '%');
+  art.style.setProperty('--cx', (left + w * .5) * 100 + '%');
+}
+// луч догоняет курсор с лёгким опозданием
+function follow() {
+  x += (target - x) * .18;
+  place(x);
+  frame = Math.abs(target - x) > .001 ? requestAnimationFrame(follow) : 0;
+}
+function moveTo(t) {
+  if (x === null) x = .73;
+  target = t;
+  if (!frame) frame = requestAnimationFrame(follow);
+}
+function point(e) {
+  if (quiz.classList.contains('solved')) return;
+  if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons) return;
+  touched = true;
+  quiz.classList.remove('hinting');
+  const r = art.getBoundingClientRect();
+  moveTo((e.clientX - r.left) / r.width);
+}
+// на компьютере луч идёт за курсором по всему блоку, на телефоне — за пальцем по картине
+quiz.addEventListener('pointermove', e => { if (!phone.matches || art.contains(e.target)) point(e); });
+art.addEventListener('pointerdown', point);
+
+function show(i) {
+  const p = PAINTINGS[current = i];
+  quiz.classList.remove('solved');
+  quiz.style.setProperty('--beam', `var(--${p.color})`);
+  $$('.art-dim, .light img', art).forEach(img => {
+    img.src = `assets/${p.img}.webp`;
+    img.style.height = p.h + '%';
+    img.style.top = p.top + '%';
+  });
+  info.innerHTML = `<p>${HINT}</p>`;
+  const box = $('.answers');
+  box.innerHTML = '';
+  p.answers.forEach((name, n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    b.addEventListener('click', () => answer(b, n === p.right));
+    box.append(b);
+  });
+}
+
+function answer(button, correct) {
+  if (quiz.classList.contains('solved')) return;
+  if (navigator.vibrate) navigator.vibrate(correct ? 30 : [30, 50, 30]);
+  if (!correct) {
+    button.classList.remove('wrong');
+    void button.offsetWidth; // перезапуск анимации
+    button.classList.add('wrong');
+    return;
+  }
+  const p = PAINTINGS[current];
+  button.classList.add('right');
+  button.insertAdjacentHTML('beforeend', '<img src="assets/check.svg" alt="верно">');
+  quiz.classList.remove('hinting');
+  quiz.classList.add('solved');
+  info.innerHTML = `<h3>${p.title}</h3><p>${p.by}<br>${p.museum}</p>`;
+}
+
+async function hint() {
+  touched = false;
+  await wait(800);
+  if (calm || touched) return;
+  quiz.classList.add('hinting');
+  for (const t of [.73, .92, .5, .73]) {
+    if (touched) break;
+    moveTo(t);
+    await wait(300);
+  }
+  quiz.classList.remove('hinting');
+}
+async function startQuiz() {
+  quiz.classList.add('dropping');
+  await wait(700);
+  quiz.classList.remove('dropping');
+  hint();
+}
+
+let changing = false;
+$('.next').addEventListener('click', async () => {
+  if (changing) return;
+  changing = true;
+  quiz.classList.add('leaving', 'dropping');
+  await wait(400);
+  show((current + 1) % PAINTINGS.length);
+  quiz.classList.remove('leaving');
+  await wait(700);
+  quiz.classList.remove('dropping');
+  changing = false;
+});
+show(0);
+
+/* ---------- вопросы: открыт только один ---------- */
+$$('.qa button').forEach(button => button.addEventListener('click', async () => {
+  const item = button.parentElement, open = !item.classList.contains('open');
+  $$('.qa').forEach(q => {
+    q.classList.toggle('open', q === item && open);
+    $('button', q).setAttribute('aria-expanded', q === item && open);
+  });
+  if (open && phone.matches) {
+    await wait(380);
+    if (item.getBoundingClientRect().bottom > innerHeight) item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}));
+
+/* ---------- напомнить о ночи ---------- */
+const form = $('.remind form'), city = form.elements.city, sheetSearch = $('.sheet-search');
+const dropdown = $('.dropdown'), options = $('ul', dropdown), send = $('.send');
+
+function renderCities(q = '') {
+  const found = CITIES.filter(c => norm(c).startsWith(norm(q)));
+  options.innerHTML = found.map(c => `<li role="option" class="${c === city.value ? 'selected' : ''}">${c}</li>`).join('');
+  dropdown.classList.toggle('none', !found.length);
+}
+function choosing(open) {
+  form.classList.toggle('choosing', open);
+  city.setAttribute('aria-expanded', open);
+  city.readOnly = phone.matches;
+  city.placeholder = open && !phone.matches ? 'Введите город' : 'Город';
+  dropdown.style.transform = '';
+  if (phone.matches) document.body.style.overflow = open ? 'hidden' : '';
+}
+city.readOnly = phone.matches;
+function openList() { sheetSearch.value = ''; renderCities(); choosing(true); }
+city.addEventListener('click', openList);
+city.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || (e.key === 'Enter' && phone.matches)) { e.preventDefault(); openList(); } });
+city.addEventListener('input', () => { renderCities(city.value); form.classList.add('choosing'); });
+sheetSearch.addEventListener('input', () => renderCities(sheetSearch.value));
+options.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (!li) return;
+  city.value = li.textContent;
+  if (phone.matches) renderCities(sheetSearch.value); else choosing(false);
+});
+$('.done').addEventListener('click', () => choosing(false));
+$('.backdrop').addEventListener('click', () => choosing(false));
+addEventListener('pointerdown', e => {
+  if (!phone.matches && !e.target.closest('.select, .dropdown')) choosing(false);
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { choosing(false); toggleMenu(false); }
+});
+// шторку можно смахнуть вниз
+let startY = null;
+for (const handle of [$('.grip'), $('.sheet-title')]) {
+  handle.addEventListener('pointerdown', e => { startY = e.clientY; handle.setPointerCapture(e.pointerId); dropdown.style.transition = 'none'; });
+  handle.addEventListener('pointermove', e => { if (startY !== null) dropdown.style.transform = `translateY(${Math.max(0, e.clientY - startY)}px)`; });
+  handle.addEventListener('pointerup', e => {
+    const far = e.clientY - startY > 80;
+    startY = null;
+    dropdown.style.transition = dropdown.style.transform = '';
+    if (far) choosing(false);
+  });
+}
+
+// Пока это только макет: письмо никуда не отправляется
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const email = form.elements.email;
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  form.classList.toggle('invalid', !ok);
+  if (!ok) return email.focus();
+  send.textContent = 'Готово';
+  send.classList.add('sent');
+});
+form.elements.email.addEventListener('input', () => {
+  form.classList.remove('invalid');
+  send.textContent = 'Напомнить';
+  send.classList.remove('sent');
+});
+
+/* ---------- почта копируется по клику (на компьютере) ---------- */
+$('.mail').addEventListener('click', async e => {
+  if (phone.matches || !navigator.clipboard) return; // откроется письмо
+  e.preventDefault();
+  const a = e.currentTarget;
+  try { await navigator.clipboard.writeText('pro@team.culture.ru'); }
+  catch { location.href = a.href; return; }
+  a.classList.add('copied');
+  setTimeout(() => a.classList.remove('copied'), 1500);
+});

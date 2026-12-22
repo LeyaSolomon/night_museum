@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ночь музеев — 16 мая 2027</title>
+  <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 1. Первый экран ===== -->
+    <header class="hero anim">
+      <div class="col" style="--i:0;--n:1;--c:var(--pink);--h:620;--mh:520"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-n-mob.svg"><img src="assets/hero-n.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:1;--n:3;--c:var(--lime);--h:700;--mh:585"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-o-mob.svg"><img src="assets/hero-o.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:2;--n:0;--c:var(--orange);--h:530;--mh:455"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-ch-mob.svg"><img src="assets/hero-ch.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:3;--n:2;--c:var(--purple);--h:655;--mh:545"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-soft-mob.svg"><img src="assets/hero-soft.svg" alt=""></picture></div></div>
+      <p class="museums">музеев</p>
+      <a class="logo" href="#">КУЛЬТУРА.РФ</a>
+      <nav class="nav"><a href="#cities">Города</a><a href="#cities">Афиша</a><a href="#materials">Материалы</a><a href="#faq">Вопросы</a><a href="#org">Организаторам</a></nav>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><img src="assets/burger.svg" alt=""></button>
+      <p class="date">16 мая 2027</p>
+      <a class="btn lime find" href="#cities">Найти свой город</a>
+    </header>
+
+    <!-- Меню на телефоне -->
+    <div class="mobile-menu" id="menu" inert>
+      <a class="logo" href="#">КУЛЬТУРА.РФ</a>
+      <button class="close" type="button" aria-label="Закрыть меню"><img src="assets/close.svg" alt=""></button>
+      <a href="#cities" class="mm-item" style="--i:0;--c:var(--pink);--w:34;--x:58" aria-label="Города"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/menu-g.svg" alt=""></span><span aria-hidden="true">орода</span></a>
+      <a href="#cities" class="mm-item" style="--i:1;--c:var(--lime);--w:51.24;--x:39" aria-label="Афиша"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/menu-a.svg" alt=""></span><span aria-hidden="true">фиша</span></a>
+      <a href="#materials" class="mm-item" style="--i:2;--c:var(--orange);--w:44;--x:46" aria-label="Материалы"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/menu-m.svg" alt=""></span><span aria-hidden="true">атериалы</span></a>
+      <a href="#faq" class="mm-item" style="--i:3;--c:var(--purple);--w:44.85;--x:46" aria-label="Вопросы"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/menu-v.svg" alt=""></span><span aria-hidden="true">опросы</span></a>
+      <a href="#org" class="mm-item" style="--i:4;--c:var(--pink);--w:45;--x:47" aria-label="Организаторам"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/menu-o.svg" alt=""></span><span aria-hidden="true">рганизаторам</span></a>
+      <a class="btn lime find" href="#cities">Найти свой город</a>
+    </div>
+
+    <main>
+    <!-- ===== 2. О Ночи музеев ===== -->
+    <section class="about">
+      <h2 class="title anim " style="--x:424;--c:var(--pink)" aria-label="Ночи музеев">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-about.svg" alt=""></span><span class="rest" aria-hidden="true">очи музеев</span>
+      </h2>
+      <p class="lead anim">Раз в год музеи, галереи и другие культурные пространства открываются вечером и ночью и готовят специальную программу.</p>
+    </section>
+
+    <!-- ===== 3. Какие города участвуют ===== -->
+    <section class="cities" id="cities">
+      <h2 class="title anim " style="--x:362;--c:var(--purple)" aria-label="Какие города участвуют">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-cities.svg" alt=""></span><span class="rest" aria-hidden="true">акие города участвуют</span>
+      </h2>
+      <input class="search" type="search" placeholder="Введите город" aria-label="Поиск города">
+      <a class="btn lime all-cities" href="#cities">Все города</a>
+      <div class="rays anim">
+          <a class="city" href="#cities" style="--i:0;--c:var(--pink);--h:311" data-city="Москва"><span class="ray"><i class="beam"></i><span class="name">Москва</span></span><span class="count">20 музеев</span></a>
+          <a class="city" href="#cities" style="--i:1;--c:var(--lime);--h:365" data-city="Санкт-Петербург"><span class="ray"><i class="beam"></i><span class="name">Санкт-Петербург</span></span><span class="count">30 музеев</span></a>
+          <a class="city" href="#cities" style="--i:2;--c:var(--orange);--h:507" data-city="Краснодар"><span class="ray"><i class="beam"></i><span class="name">Краснодар</span></span><span class="count">5 музеев</span></a>
+          <a class="city" href="#cities" style="--i:3;--c:var(--purple);--h:250" data-city="Архангельск"><span class="ray"><i class="beam"></i><span class="name">Архангельск</span></span><span class="count">10 музеев</span></a>
+          <a class="city" href="#cities" style="--i:4;--c:var(--white);--h:405" data-city="Казань"><span class="ray"><i class="beam"></i><span class="name">Казань</span></span><span class="count">8 музеев</span></a>
+          <a class="city" href="#cities" style="--i:5;--c:var(--pink);--h:375" data-city="Екатеринбург"><span class="ray"><i class="beam"></i><span class="name">Екатеринбург</span></span><span class="count">5 музеев</span></a>
+          <a class="city" href="#cities" style="--i:6;--c:var(--orange);--h:311" data-city="Москва"><span class="ray"><i class="beam"></i><span class="name">Москва</span></span><span class="count">20 музеев</span></a>
+          <a class="city" href="#cities" style="--i:7;--c:var(--lime);--h:365" data-city="Санкт-Петербург"><span class="ray"><i class="beam"></i><span class="name">Санкт-Петербург</span></span><span class="count">30 музеев</span></a>
+          <a class="city" href="#cities" style="--i:8;--c:var(--pink);--h:507" data-city="Краснодар"><span class="ray"><i class="beam"></i><span class="name">Краснодар</span></span><span class="count">5 музеев</span></a>
+          <a class="city" href="#cities" style="--i:9;--c:var(--purple);--h:250" data-city="Архангельск"><span class="ray"><i class="beam"></i><span class="name">Архангельск</span></span><span class="count">10 музеев</span></a>
+          <a class="city" href="#cities" style="--i:10;--c:var(--white);--h:405" data-city="Казань"><span class="ray"><i class="beam"></i><span class="name">Казань</span></span><span class="count">8 музеев</span></a>
+          <a class="city" href="#cities" style="--i:11;--c:var(--orange);--h:375" data-city="Екатеринбург"><span class="ray"><i class="beam"></i><span class="name">Екатеринбург</span></span><span class="count">5 музеев</span></a>
+          <a class="city" href="#cities" style="--i:12;--c:var(--pink);--h:311" data-city="Москва"><span class="ray"><i class="beam"></i><span class="name">Москва</span></span><span class="count">20 музеев</span></a>
+          <a class="city" href="#cities" style="--i:13;--c:var(--lime);--h:365" data-city="Санкт-Петербург"><span class="ray"><i class="beam"></i><span class="name">Санкт-Петербург</span></span><span class="count">30 музеев</span></a>
+          <a class="city" href="#cities" style="--i:14;--c:var(--orange);--h:507" data-city="Краснодар"><span class="ray"><i class="beam"></i><span class="name">Краснодар</span></span><span class="count">5 музеев</span></a>
+          <a class="city" href="#cities" style="--i:15;--c:var(--white);--h:405" data-city="Казань"><span class="ray"><i class="beam"></i><span class="name">Казань</span></span><span class="count">8 музеев</span></a>
+          </div>
+    </section>
+
+    <!-- ===== 4. Как это было год назад ===== -->
+    <section class="year">
+      <h2 class="title anim " style="--x:215;--c:var(--orange)" aria-label="Как это было год назад">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-year.svg" alt=""></span><span class="rest" aria-hidden="true">ак это было год назад</span>
+      </h2>
+      <figure class="stat anim" style="--c:var(--pink);--x:0;--y:232;--h:480;--mx:0;--my:156;--mh:260;--d:0.7s">
+        <div class="photo"><img src="assets/year-614.webp" alt="" loading="lazy"><i class="tint"></i><i class="dark"></i><i class="fade"></i><b data-count="614">614</b></div>
+        <figcaption>площадок в Москве</figcaption>
+      </figure>
+      <figure class="stat anim" style="--c:var(--lime);--x:362;--y:232;--h:600;--mx:197;--my:156;--mh:330;--d:0.85s">
+        <div class="photo"><img src="assets/year-2700.webp" alt="" loading="lazy"><i class="tint"></i><i class="dark"></i><i class="fade"></i><b data-count="2700">2700</b></div>
+        <figcaption>мероприятий</figcaption>
+      </figure>
+      <figure class="stat anim" style="--c:var(--orange);--x:724;--y:232;--h:420;--mx:0;--my:467;--mh:270;--d:0.6s">
+        <div class="photo"><img src="assets/year-24.webp" alt="" loading="lazy"><i class="tint"></i><i class="dark"></i><i class="fade"></i><b data-count="24">24</b></div>
+        <figcaption>года истории акции<br>в России</figcaption>
+      </figure>
+      <figure class="stat anim" style="--c:var(--purple);--x:1086;--y:232;--h:540;--mx:197;--my:537;--mh:230;--d:0.8s">
+        <div class="photo"><img src="assets/year-645.webp" alt="" loading="lazy"><i class="tint"></i><i class="dark"></i><i class="fade"></i><b data-count="645000">645 000</b></div>
+        <figcaption>посетителей</figcaption>
+      </figure>
+      <div class="shots anim">
+        <div class="shot" style="--x:48;--y:0"><img src=assets/night-1.webp alt="" loading=lazy class=a><img src=assets/night-1-light.webp alt="" loading=lazy class=over></div>
+        <div class="shot" style="--x:724;--y:0"><img src=assets/night-2.webp alt="" loading=lazy class=a></div>
+        <div class="shot" style="--x:48;--y:360"><img src=assets/night-3.webp alt="" loading=lazy class=a></div>
+        <div class="shot" style="--x:724;--y:360"><img src=assets/night-4.webp alt="" loading=lazy class=a></div>
+        </div>
+    </section>
+
+    <!-- ===== 5. Готовимся к «Ночи музеев» ===== -->
+    <section class="prepare" id="materials">
+      <h2 class="title anim " style="--x:362;--c:var(--pink)" aria-label="Готовимся к «Ночи музеев»">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-prepare.svg" alt=""></span><span class="rest" aria-hidden="true">отовимся к «Ночи музеев»</span>
+      </h2>
+      <div class="rubric wide anim" style="--link:var(--pink)">
+        <div class="rubric-head">
+          <h3 class="title small" style="--c:var(--pink)" aria-label="Рассмотрите"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-look.svg" alt=""></span><span class="rest" aria-hidden="true">ассмотрите</span></h3>
+          <p>Детали известных полотен</p>
+          <a class="more all" href="#materials">Все факты о картинах</a>
+        </div>
+        <div class="cards">
+          <article class="card" style="--i:0">
+            <div class="pic"><img src="assets/sprite-look.webp" alt="" loading="lazy" class="crop" style="height:278.23%;left:-43.93%;top:-15.54%;width:412.15%"></div>
+            <h4>«Юность Сергия»</h4>
+            <p>Этюд Михаила Нестерова</p>
+            <a class="more" href="#materials">Перейти</a>
+          </article>
+          <article class="card" style="--i:1">
+            <div class="pic"><img src="assets/sprite-look.webp" alt="" loading="lazy" class="crop" style="height:299.57%;left:-168.36%;top:-16.31%;width:443.76%"></div>
+            <h4>«Три царевны»</h4>
+            <p>Виктор Васнецов</p>
+            <a class="more" href="#materials">Перейти</a>
+          </article>
+          <article class="card" style="--i:2">
+            <div class="pic"><img src="assets/sprite-look.webp" alt="" loading="lazy" class="crop" style="height:278.23%;left:-268.22%;top:-15.54%;width:412.15%"></div>
+            <h4>«Срубленный дуб»</h4>
+            <p>Иван Шишкин</p>
+            <a class="more" href="#materials">Перейти</a>
+          </article>
+          </div>
+      </div>
+      <div class="rubric square anim" style="--link:var(--orange)">
+        <div class="rubric-head">
+          <h3 class="title small" style="--c:var(--orange)" aria-label="Почитайте"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-read.svg" alt=""></span><span class="rest" aria-hidden="true">очитайте</span></h3>
+          <p>Необычные произведения и секреты музейных профессий</p>
+          <a class="more all" href="#materials">Всё об искусстве</a>
+        </div>
+        <div class="cards">
+          <article class="card" style="--i:0">
+            <div class="pic"><img src="assets/read-1.webp" alt="" loading="lazy"></div>
+            <h4>Потерянные шедевры</h4>
+            <p>Каких сокровищ лишились музеи и что удалось вернуть</p>
+            <a class="more" href="#materials">Читать</a>
+          </article>
+          <article class="card" style="--i:1">
+            <div class="pic"><img src="assets/read-2.webp" alt="" loading="lazy"></div>
+            <h4>Что скрывают произведения искусства</h4>
+            <p>Как реставраторы находят двойные картины</p>
+            <a class="more" href="#materials">Читать</a>
+          </article>
+          <article class="card" style="--i:2">
+            <div class="pic"><img src="assets/read-3.webp" alt="" loading="lazy"></div>
+            <h4>15 шедевров музейных коллекций</h4>
+            <p>От Смоленска до Владивостока</p>
+            <a class="more" href="#materials">Читать</a>
+          </article>
+          <article class="card" style="--i:3">
+            <div class="pic"><img src="assets/read-4.webp" alt="" loading="lazy"></div>
+            <h4>7 работ Николая Фешина</h4>
+            <p>Из российских музеев</p>
+            <a class="more" href="#materials">Читать</a>
+          </article>
+          </div>
+      </div>
+      <div class="rubric wide anim" style="--link:var(--purple)">
+        <div class="rubric-head">
+          <h3 class="title small" style="--c:var(--purple)" aria-label="Угадайте"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-guess.svg" alt=""></span><span class="rest" aria-hidden="true">гадайте</span></h3>
+          <p>Проверьте свои знания об искусстве</p>
+          <a class="more all" href="#materials">Все тесты</a>
+        </div>
+        <div class="cards">
+          <article class="card" style="--i:0">
+            <div class="pic"><img src="assets/sprite-guess.webp" alt="" loading="lazy" class="crop" style="height:256.89%;left:-43.93%;top:-16.2%;width:412.15%"></div>
+            <h4>Русский импрессионизм</h4>
+            <p>Что вы о нём знаете?</p>
+            <a class="more" href="#materials">Пройти тест</a>
+          </article>
+          <article class="card" style="--i:1">
+            <div class="pic"><img src="assets/guess-2.webp" alt="" loading="lazy"></div>
+            <h4>Русский импрессионизм</h4>
+            <p>По интересной детали</p>
+            <a class="more" href="#materials">Пройти тест</a>
+          </article>
+          <article class="card" style="--i:2">
+            <div class="pic"><img src="assets/sprite-guess.webp" alt="" loading="lazy" class="crop" style="height:256.89%;left:-268.22%;top:-16.2%;width:412.15%"></div>
+            <h4>Русский авангард</h4>
+            <p>Что вы о нём знаете?</p>
+            <a class="more" href="#materials">Пройти тест</a>
+          </article>
+          </div>
+      </div>
+      <div class="rubric square anim" style="--link:var(--pink)">
+        <div class="rubric-head">
+          <h3 class="title small" style="--c:var(--lime)" aria-label="Узнайте"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-learn.svg" alt=""></span><span class="rest" aria-hidden="true">знайте</span></h3>
+          <p>Экскурсии и лекции российских музеев</p>
+          <a class="more all" href="#materials">Все лекции</a>
+        </div>
+        <div class="cards">
+          <article class="card" style="--i:0">
+            <div class="pic"><img src="assets/learn-1.webp" alt="" loading="lazy"></div>
+            <h4>Экскурсии по музеям страны</h4>
+            <p>Авангард, фарфор, этнография</p>
+            <a class="more" href="#materials">Смотреть</a>
+          </article>
+          <article class="card" style="--i:1">
+            <div class="pic"><img src="assets/learn-2.webp" alt="" loading="lazy"></div>
+            <h4>Лекции об авангардистах</h4>
+            <p>Малевич и Кандинский</p>
+            <a class="more" href="#materials">Смотреть</a>
+          </article>
+          <article class="card" style="--i:2">
+            <div class="pic"><img src="assets/learn-3.webp" alt="" loading="lazy"></div>
+            <h4>6 экскурсий по Третьяковке</h4>
+            <p>Поленов, Мунк, Куинджи</p>
+            <a class="more" href="#materials">Смотреть</a>
+          </article>
+          <article class="card" style="--i:3">
+            <div class="pic"><img src="assets/learn-4.webp" alt="" loading="lazy"></div>
+            <h4>О роли вещей</h4>
+            <p>Лекции Этнографического музея</p>
+            <a class="more" href="#materials">Смотреть</a>
+          </article>
+          </div>
+      </div>
+      
+    </section>
+
+    <!-- ===== 6. Случайный экспонат (картины и ответы — в script.js) ===== -->
+    <section class="quiz anim">
+      <h2 class="title anim" style="--x:146;--c:var(--pink)" aria-label="Случайный экспонат"><span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-quiz.svg" alt=""></span><span class="rest" aria-hidden="true">лучайный<br>экспонат</span></h2>
+      <div class="info" aria-live="polite"></div>
+      <div class="art">
+        <img class="art-dim" alt="">
+        <i class="shade"></i>
+        <div class="light"><img alt="Картина, автора которой нужно угадать"><i></i></div>
+        <img class="cursor" src="assets/cursor.svg" alt="">
+        <span class="finger"></span>
+      </div>
+      <div class="answers"></div>
+      <button class="btn pink next" type="button">Показать другой</button>
+    </section>
+
+    <!-- ===== 7. Ответы на вопросы ===== -->
+    <section class="faq" id="faq">
+      <h2 class="title anim " style="--x:362;--c:var(--orange)" aria-label="Ответы на вопросы">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-o.svg" alt=""></span><span class="rest" aria-hidden="true">тветы на вопросы</span>
+      </h2>
+      <div class="list">
+        <div class="qa open">
+          <button type="button" aria-expanded="true"><span>Вход бесплатный?</span><i></i></button>
+          <div class="answer"><div><p>Зависит от музея. Часто постоянная экспозиция открыта бесплатно, а лекции, экскурсии и концерты — по билетам.</p></div></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false"><span>Нужна ли регистрация?</span><i></i></button>
+          <div class="answer"><div><p>Зависит от музея. Если на мероприятие нужна запись, это указано в его описании. На популярные экскурсии и концерты лучше записаться заранее: места заканчиваются быстро.</p></div></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false"><span>До скольки открыты музеи?</span><i></i></button>
+          <div class="answer"><div><p>У каждого музея своё расписание. Многие работают до позднего вечера, некоторые — до полуночи и дольше. Точное время смотрите на странице музея.</p></div></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false"><span>Сколько музеев можно успеть за ночь?</span><i></i></button>
+          <div class="answer"><div><p>Обычно два-три, если они недалеко друг от друга. Оставьте время на дорогу и очереди, а начните с того музея, куда хотите попасть больше всего.</p></div></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false"><span>Можно ли прийти с детьми?</span><i></i></button>
+          <div class="answer"><div><p>Да. Многие музеи готовят для детей отдельную программу: мастер-классы, квесты и короткие экскурсии. Возрастное ограничение указано в описании события.</p></div></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false"><span>Как участвовать из дома?</span><i></i></button>
+          <div class="answer"><div><p>Смотрите онлайн-экскурсии и лекции российских музеев на портале «Культура.РФ», читайте об истории шедевров и проходите тесты об искусстве.</p></div></div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===== 8. Напомнить о ночи ===== -->
+    <section class="remind">
+      <h2 class="title anim " style="--x:228;--c:var(--purple)" aria-label="Напомнить о ночи">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-remind.svg" alt=""></span><span class="rest" aria-hidden="true">апомнить о ночи</span>
+      </h2>
+      <form novalidate>
+        <div class="select">
+          <input type="text" name="city" placeholder="Город" autocomplete="off" role="combobox" aria-expanded="false" aria-label="Город">
+          <img src="assets/chevron.svg" alt="">
+        </div>
+        <div class="backdrop"></div>
+        <div class="dropdown">
+          <i class="grip"></i>
+          <p class="sheet-title">Выберите город</p>
+          <input class="sheet-search" type="search" placeholder="Введите город" aria-label="Поиск города">
+          <ul role="listbox"></ul>
+          <div class="empty"><b>Такого города пока нет</b><p>Выберите ближайший город или оставьте почту, напишем, когда он появится.</p></div>
+          <button class="btn dark-btn done" type="button">Готово</button>
+        </div>
+        <input type="email" name="email" placeholder="Почта" aria-label="Почта" autocomplete="email">
+        <button class="btn dark-btn send" type="submit">Напомнить</button>
+        <p class="error" role="alert">Проверьте адрес почты</p>
+      </form>
+    </section>
+
+    <!-- ===== 9. Организаторам ===== -->
+    <section class="org" id="org">
+      <h2 class="title anim " style="--x:354;--c:var(--lime)" aria-label="Организаторам">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-o.svg" alt=""></span><span class="rest" aria-hidden="true">рганизаторам</span>
+      </h2>
+      <ol>
+        <li class="step anim" style="--c:var(--pink);--i:0">
+          <div class="step-top"><i class="beam"></i><img src="assets/digit-1.svg" alt="1"></div>
+          <div class="step-text"><h3>Добавьте мероприятие</h3><p>На платформу «PRO.Культура.РФ»</p><a href="#org">Инструкция</a></div>
+        </li>
+        <li class="step anim" style="--c:var(--orange);--i:1">
+          <div class="step-top"><i class="beam"></i><img src="assets/digit-2.svg" alt="2"></div>
+          <div class="step-text"><h3>Укажите тег «Ночь музеев»</h3><p>Так событие попадёт в общую афишу</p><a class="btn dark-btn desk" href="#org">Скачать логотип</a></div>
+        </li>
+        <li class="step anim" style="--c:var(--purple);--i:2">
+          <div class="step-top"><i class="beam"></i><img src="assets/digit-3.svg" alt="3"></div>
+          <div class="step-text"><h3>Планируете трансляцию?</h3><p>Заполните анкету, и её покажут на портале</p><a href="#org">Анкета</a></div>
+        </li>
+        </ol>
+      <a class="btn dark-btn mob" href="#org">Скачать логотип</a>
+    </section>
+
+    <!-- ===== 10. Партнёры ===== -->
+    <section class="partners" id="partners">
+      <h2 class="title anim " style="--x:193;--c:var(--orange)" aria-label="Партнёры акции">
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-partners.svg" alt=""></span><span class="rest" aria-hidden="true">артнёры акции</span>
+      </h2>
+      <div class="logos anim">
+        <a class="ok" href="https://ok.ru/" aria-label="Одноклассники"><img src="assets/partner-ok.webp" alt=""></a>
+        <a class="ministry" href="https://culture.gov.ru/" aria-label="Министерство культуры РФ"><img src="assets/partner-ministry.webp" alt=""></a>
+        <a class="vk" href="https://vk.com/" aria-label="ВКонтакте"><img src="assets/partner-vk.webp" alt=""></a>
+      </div>
+    </section>
+
+    <!-- ===== 11. Контактный центр ===== -->
+    <section class="contacts anim">
+      <a class="contact mail" href="mailto:pro@team.culture.ru"><i class="beam"></i><span>pro@team.culture.ru</span><em>Скопировано</em></a>
+      <a class="contact phone" href="tel:88006004896"><i class="beam"></i><small>(звонок бесплатный)</small><span>8-800-600-48-96</span></a>
+      <div class="pro">
+        <div class="pro-logo"><img src="assets/logo-pro.webp" alt="PRO.Культура.РФ"></div>
+        <p>Контактный центр по вопросам регистрации и внесения информации в <b>«PRO.Культура.РФ»</b>:</p>
+      </div>
+    </section>
+    </main>
+
+    <!-- ===== 12. Подвал ===== -->
+    <footer class="footer anim">
+      <div class="col" style="--i:0;--n:1;--c:var(--pink)"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-n-mob.svg"><img src="assets/footer-n.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:1;--n:3;--c:var(--lime)"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-o-mob.svg"><img src="assets/footer-o.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:2;--n:0;--c:var(--orange)"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-ch-mob.svg"><img src="assets/footer-ch.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:3;--n:2;--c:var(--purple)"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-soft-mob.svg"><img src="assets/footer-soft.svg" alt=""></picture></div></div>
+      <p class="museums">музеев</p>
+      <div class="about-project">
+        <p class="brand">КУЛЬТУРА.РФ</p>
+        <p>Просветительский проект<br>о культуре России</p>
+      </div>
+      <nav class="f1"><a href="#cities">Города</a><a href="#cities">Афиша</a><a href="#materials">Материалы</a></nav>
+      <nav class="f2"><a href="#faq">Вопросы</a><a href="#org">Организаторам</a><a href="#partners">Партнёры</a></nav>
+    </footer>
+  </div>
+</body>
+</html>
