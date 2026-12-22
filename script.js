@@ -3,7 +3,7 @@
    ============================================================ */
 
 // Картины для блока «Случайный экспонат». right — номер верного ответа (0, 1 или 2).
-// h и top подгоняют положение картины в рамке, at — где сначала стоит луч (из макета Figma).
+// h и top подгоняют положение картины в рамке, at — где стоит луч при открытии страницы (из макета Figma).
 // У каждой картины два файла: цветной (для луча) и «-dim» (в темноте).
 const PAINTINGS = [
   { img: 'quiz-oak', color: 'lime', at: 0.735, h: 100, top: 0, title: '«Срубленный дуб»', by: 'Иван Шишкин.', museum: '', dim: { h: 100, top: 0 }, answers: ['Исаак Левитан', 'Иван Шишкин', 'Виктор Васнецов'], right: 1 },
@@ -75,7 +75,7 @@ document.fonts.ready.then(() => {
       el.classList.add('in');
       if (el.matches('.stat')) countUp($('b', el));
       if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
-      if (el.matches('.quiz')) { startQuiz(); preload(1); }
+      if (el.matches('.quiz')) preload(1);
     }, share);
   });
 });
@@ -142,14 +142,13 @@ $('.search').addEventListener('input', e => {
 /* ---------- случайный экспонат ---------- */
 const quiz = $('.quiz'), art = $('.art'), light = $('.light'), info = $('.info');
 const HINT = 'Ведите луч по картине<br>и угадайте, кто её написал';
-let current = 0, x = null, target = null, frame = 0, touched = false;
+let current = 0, x = PAINTINGS[0].at, target = x, frame = 0;
 
 // положение луча: доля ширины картины (0…1) — его центр
 function place(centreAt) {
   const w = phone.matches ? .328 : .246;
   const left = Math.max(0, Math.min(1 - w, centreAt - w / 2));
   light.style.setProperty('--l', left * 100 + '%');
-  art.style.setProperty('--cx', (left + w * .5) * 100 + '%');
 }
 // луч мягко догоняет курсор (одинаково на любом экране, 60 или 120 кадров в секунду)
 let last = 0;
@@ -162,15 +161,12 @@ function follow(now) {
   else frame = last = 0;
 }
 function moveTo(t) {
-  if (x === null) x = PAINTINGS[current].at;
   target = t;
   if (!frame) frame = requestAnimationFrame(follow);
 }
+// луч двигается только вслед за курсором или пальцем, сам никуда не ездит
 function point(e) {
-  if (quiz.classList.contains('solved')) return;
   if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons) return;
-  touched = true;
-  quiz.classList.remove('hinting');
   const r = art.getBoundingClientRect();
   moveTo((e.clientX - r.left) / r.width);
 }
@@ -189,11 +185,7 @@ function show(i) {
     img.style.height = at.h + '%';
     img.style.top = at.top + '%';
   });
-  // луч встаёт на своё место для этой картины
-  cancelAnimationFrame(frame);
-  frame = last = 0;
-  x = target = p.at;
-  place(x);
+  place(x); // луч остаётся там же, где был
   info.innerHTML = `<p>${HINT}</p>`;
   const box = $('.answers');
   box.innerHTML = '';
@@ -218,51 +210,27 @@ function answer(button, correct) {
   const p = PAINTINGS[current];
   button.classList.add('right');
   button.insertAdjacentHTML('beforeend', '<img src="assets/check.svg" alt="верно">');
-  quiz.classList.remove('hinting');
   quiz.classList.add('solved');
   info.innerHTML = `<h3>${p.title}</h3><p>${p.by}<br>${p.museum}</p>`;
 }
 
-// подсказка: луч один раз плавно проезжает вправо, влево и возвращается
-function hint() {
-  touched = false;
-  setTimeout(() => {
-    if (calm || touched || quiz.classList.contains('solved')) return;
-    const p = PAINTINGS[current];
-    const path = [p.at, .9, .45, p.at], part = 900, start = performance.now();
-    quiz.classList.add('hinting');
-    (function step(now) {
-      if (touched || PAINTINGS[current] !== p) return quiz.classList.remove('hinting');
-      const t = Math.min(Math.max(now - start, 0) / (part * 3), 1) * 3;
-      const i = Math.min(Math.floor(t), 2);
-      const ease = (1 - Math.cos(Math.PI * (t - i))) / 2;
-      x = target = path[i] + (path[i + 1] - path[i]) * ease;
-      place(x);
-      if (t < 3) requestAnimationFrame(step);
-      else quiz.classList.remove('hinting');
-    })(start);
-  }, 500);
+// копия прежней картины тает поверх новой: без темноты и вспышек
+function fadeOut(img) {
+  const old = img.cloneNode();
+  img.after(old);
+  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 0 : 900, easing: 'ease-in-out', fill: 'forwards' })
+    .finished.then(() => old.remove());
 }
-async function startQuiz() {
-  quiz.classList.add('dropping');
-  await wait(1100);
-  quiz.classList.remove('dropping');
-  hint();
-}
-
 let changing = false;
 $('.next').addEventListener('click', async () => {
   if (changing) return;
   changing = true;
-  quiz.classList.add('leaving', 'dropping');
   const next = (current + 1) % PAINTINGS.length;
-  const loaded = preload(next); // новая картина появляется только загруженной
-  await wait(700);
-  await loaded;
+  await preload(next); // новая картина появляется только загруженной
+  fadeOut($('.art-dim', art));
+  fadeOut($('.light img', art));
   show(next);
-  quiz.classList.remove('leaving');
-  await wait(1100);
-  quiz.classList.remove('dropping');
+  await wait(900);
   changing = false;
   preload((current + 1) % PAINTINGS.length);
 });
