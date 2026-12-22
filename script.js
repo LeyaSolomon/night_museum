@@ -91,12 +91,6 @@ function countUp(b) {
   })(start);
 }
 
-/* ---------- навигация: на телефоне получает фон после прокрутки ---------- */
-const topbar = $('.topbar');
-const onScroll = () => topbar.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
 /* ---------- меню на телефоне ---------- */
 const menu = $('#menu'), burger = $('.burger');
 function toggleMenu(open) {
@@ -109,19 +103,9 @@ burger.addEventListener('click', () => toggleMenu(true));
 $('.close', menu).addEventListener('click', () => toggleMenu(false));
 $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 
-/* ---------- поиск по городам ---------- */
-const rays = $('.rays');
-$('.search').addEventListener('input', e => {
-  const q = norm(e.target.value);
-  rays.classList.toggle('filtering', !!q);
-  $$('.city', rays).forEach(c => c.classList.toggle('match', !!q && norm(c.dataset.city).startsWith(q)));
-  const first = $('.match', rays);
-  if (first && phone.matches) rays.scrollTo({ left: first.offsetLeft - 16 });
-});
-
 /* ---------- случайный экспонат ---------- */
 const quiz = $('.quiz'), art = $('.art'), light = $('.light'), info = $('.info');
-const HINT = 'Ведите луч по картине<br>и угадайте, кто её написал';
+const HINT = () => (phone.matches ? 'Ведите пальцем по картине' : 'Ведите луч по картине') + '<br>и угадайте, кто её написал';
 let current = 0, x = PAINTINGS[0].at, target = x, frame = 0;
 
 // положение луча: доля ширины картины (0…1) — его центр
@@ -166,7 +150,7 @@ function show(i) {
     img.style.top = at.top + '%';
   });
   place(x); // луч остаётся там же, где был
-  info.innerHTML = `<p>${HINT}</p>`;
+  info.innerHTML = `<p>${HINT()}</p>`;
   const box = $('.answers');
   box.innerHTML = '';
   p.answers.forEach((name, n) => {

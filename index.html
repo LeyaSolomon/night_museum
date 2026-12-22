@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=11">
   <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=11">
-  <link rel="stylesheet" href="style.css?v=11">
-  <script src="script.js?v=11" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=12">
+  <link rel="stylesheet" href="style.css?v=12">
+  <script src="script.js?v=12" defer></script>
 </head>
 <body>
   <div class="page">
@@ -24,10 +24,10 @@
 
     <!-- ===== 1. Первый экран ===== -->
     <header class="hero anim">
-      <div class="col" style="--i:0;--n:1;--c:var(--pink);--h:620;--mh:520"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-n-mob.svg"><img src="assets/hero-n.svg" alt=""></picture></div></div>
-      <div class="col" style="--i:1;--n:3;--c:var(--lime);--h:700;--mh:585"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-o-mob.svg"><img src="assets/hero-o.svg" alt=""></picture></div></div>
-      <div class="col" style="--i:2;--n:0;--c:var(--orange);--h:530;--mh:455"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-ch-mob.svg"><img src="assets/hero-ch.svg" alt=""></picture></div></div>
-      <div class="col" style="--i:3;--n:2;--c:var(--purple);--h:655;--mh:545"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-soft-mob.svg"><img src="assets/hero-soft.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:0;--n:1;--c:var(--pink);--h:620;--mh:438"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-n-mob.svg"><img src="assets/hero-n.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:1;--n:3;--c:var(--lime);--h:700;--mh:503"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-o-mob.svg"><img src="assets/hero-o.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:2;--n:0;--c:var(--orange);--h:530;--mh:373"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-ch-mob.svg"><img src="assets/hero-ch.svg" alt=""></picture></div></div>
+      <div class="col" style="--i:3;--n:2;--c:var(--purple);--h:655;--mh:463"><div class="drop"><i class="beam"></i><picture><source media="(max-width: 899px)" srcset="assets/hero-soft-mob.svg"><img src="assets/hero-soft.svg" alt=""></picture></div></div>
       <p class="museums">музеев</p>
       <p class="date">16 мая 2027</p>
       <a class="btn lime find" href="#cities">Найти свой город</a>
@@ -60,8 +60,6 @@
       <h2 class="title still" style="--x:362;--c:var(--purple)" aria-label="Какие города участвуют">
         <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-cities.svg" alt=""></span><span class="rest" aria-hidden="true">акие города участвуют</span>
       </h2>
-      <input class="search" type="search" placeholder="Введите город" aria-label="Поиск города">
-      <a class="btn lime all-cities" href="#cities">Все города</a>
       <div class="rays">
           <a class="city" href="#cities" style="--c:var(--pink);--h:311" data-city="Москва"><span class="ray"><i class="beam"></i><span class="name">Москва</span></span><span class="count">170 музеев</span></a>
           <a class="city" href="#cities" style="--c:var(--lime);--h:365" data-city="Санкт-Петербург"><span class="ray"><i class="beam"></i><span class="name">Санкт-Петербург</span></span><span class="count">143 музеев</span></a>
@@ -85,7 +83,7 @@
     <!-- ===== 4. Как это было год назад ===== -->
     <section class="year">
       <h2 class="title anim " style="--x:244;--c:var(--orange)" aria-label="Как это было год назад">
-        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-year.svg" alt=""></span><span class="rest" aria-hidden="true">ак это было год назад</span>
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-year.svg" alt=""></span><span class="rest" aria-hidden="true">ак это было<br class="m"> год назад</span>
       </h2>
       <figure class="stat anim" style="--c:var(--pink);--x:0;--y:114;--h:480;--mx:0;--my:156;--mh:260;--d:0.7s">
         <div class="photo"><img src="assets/year-614.webp" alt="" loading="lazy"><i class="tint"></i><i class="dark"></i><i class="fade"></i><b data-count="614">614</b></div>
@@ -114,7 +112,7 @@
     <!-- ===== 5. Готовимся к «Ночи музеев» ===== -->
     <section class="prepare" id="materials">
       <h2 class="title anim " style="--x:362;--c:var(--pink)" aria-label="Готовимся к «Ночи музеев»">
-        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-prepare.svg" alt=""></span><span class="rest" aria-hidden="true">отовимся к «Ночи музеев»</span>
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-prepare.svg" alt=""></span><span class="rest" aria-hidden="true">отовимся<br class="m"> к «Ночи музеев»</span>
       </h2>
       <div class="rubric wide anim" style="--link:var(--pink)">
         <div class="rubric-head">
@@ -255,7 +253,7 @@
     <!-- ===== 7. Ответы на вопросы ===== -->
     <section class="faq" id="faq">
       <h2 class="title anim " style="--x:362;--c:var(--orange)" aria-label="Ответы на вопросы">
-        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-o.svg" alt=""></span><span class="rest" aria-hidden="true">тветы на вопросы</span>
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-o.svg" alt=""></span><span class="rest" aria-hidden="true">тветы<br class="m"> на вопросы</span>
       </h2>
       <div class="list">
         <div class="qa">
@@ -288,7 +286,7 @@
     <!-- ===== 8. Напомнить о ночи ===== -->
     <section class="remind">
       <h2 class="title anim " style="--x:228;--c:var(--purple)" aria-label="Напомнить о «Ночи музеев»">
-        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-remind.svg" alt=""></span><span class="rest" aria-hidden="true">апомнить о «Ночи музеев»</span>
+        <span class="cap" aria-hidden="true"><i class="beam"></i><img src="assets/letter-remind.svg" alt=""></span><span class="rest" aria-hidden="true">апомнить<br class="m"> о «Ночи музеев»</span>
       </h2>
       <form novalidate>
         <div class="select">
@@ -322,14 +320,13 @@
         </li>
         <li class="step anim" style="--c:var(--orange);--i:1">
           <div class="step-top"><i class="beam"></i><img src="assets/digit-2.svg" alt="2"></div>
-          <div class="step-text"><h3>Укажите тег «Ночь музеев»</h3><p>Так событие попадёт в общую афишу</p><a class="btn dark-btn desk" href="https://drive.google.com/drive/folders/1_usIga8x6EOq-NNIYwObrYIRoBDLtMOp?usp=sharing">Скачать логотип</a></div>
+          <div class="step-text"><h3>Укажите тег «Ночь музеев»</h3><p>Так событие попадёт в общую афишу</p><a class="btn dark-btn" href="https://drive.google.com/drive/folders/1_usIga8x6EOq-NNIYwObrYIRoBDLtMOp?usp=sharing">Скачать логотип</a></div>
         </li>
         <li class="step anim" style="--c:var(--purple);--i:2">
           <div class="step-top"><i class="beam"></i><img src="assets/digit-3.svg" alt="3"></div>
-          <div class="step-text"><h3>Планируете трансляцию?</h3><p>Заполните анкету, и её покажут на портале</p><a href="https://www.culture.ru/bid">Анкета</a></div>
+          <div class="step-text"><h3>Планируете трансляцию?</h3><p>Заполните анкету,<br class="m"> и её покажут на портале</p><a href="https://www.culture.ru/bid">Анкета</a></div>
         </li>
         </ol>
-      <a class="btn dark-btn mob" href="https://drive.google.com/drive/folders/1_usIga8x6EOq-NNIYwObrYIRoBDLtMOp?usp=sharing">Скачать логотип</a>
     </section>
 
     <!-- ===== 10. Партнёры ===== -->
