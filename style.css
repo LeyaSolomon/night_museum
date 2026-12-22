@@ -60,8 +60,8 @@ section, header, footer { position: relative; }
 .nav { position: absolute; z-index: 2; right: calc(48 * var(--u)); top: calc(28 * var(--u)); display: flex; gap: calc(32 * var(--u)); font-size: calc(16 * var(--u)); }
 .nav a, .footer nav a { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size .2s var(--ease); }
 .nav a:hover, .footer nav a:hover { background-size: 100% 2px; }
-.date { position: absolute; left: calc(48 * var(--u)); top: calc(745 * var(--u)); font-size: calc(64 * var(--u)); line-height: 1; letter-spacing: -.02em; }
-.hero .find { position: absolute; right: calc(52 * var(--u)); top: calc(750 * var(--u)); height: calc(55 * var(--u)); padding: 0 calc(24 * var(--u)); }
+.date { position: absolute; left: calc(48 * var(--u)); top: calc(715 * var(--u)); font-size: calc(64 * var(--u)); line-height: 1; letter-spacing: -.02em; }
+.hero .find { position: absolute; right: calc(52 * var(--u)); top: calc(720 * var(--u)); height: calc(55 * var(--u)); padding: 0 calc(24 * var(--u)); }
 .find:hover { background: #fff; }
 
 /* ---------- 2. о Ночи музеев ---------- */
@@ -233,8 +233,8 @@ form.invalid .error { visibility: visible; }
 .logos a { position: absolute; top: calc(208 * var(--u)); width: calc(250 * var(--u)); transition: transform .2s; }
 .logos img { width: 100%; }
 .logos .ok { left: calc(193 * var(--u)); }
-.logos .ministry { left: calc(604 * var(--u)); top: calc(185 * var(--u)); width: calc(295 * var(--u)); }
-.logos .vk { left: calc(917 * var(--u)); }
+.logos .ministry { left: calc(533 * var(--u)); top: calc(185 * var(--u)); width: calc(295 * var(--u)); }
+.logos .vk { left: calc(918 * var(--u)); }
 @media (hover: hover) { .logos a:hover { transform: scale(1.04); } }
 
 /* ---------- 11. контакты ---------- */
@@ -252,7 +252,7 @@ form.invalid .error { visibility: visible; }
 .pro { position: absolute; left: calc(852 * var(--u)); top: calc(113 * var(--u)); width: calc(310 * var(--u)); font-size: calc(18 * var(--u)); }
 .pro b { font-weight: 600; }
 .pro p { margin-top: calc(27 * var(--u)); }
-.pro-logo { position: relative; width: calc(264 * var(--u)); height: calc(32.4 * var(--u)); overflow: hidden; }
+.pro-logo { display: block; position: relative; width: calc(264 * var(--u)); height: calc(32.4 * var(--u)); overflow: hidden; }
 .pro-logo img { position: absolute; height: 3300%; width: 947.74%; left: -424.52%; top: -305.26%; }
 
 /* ---------- 12. подвал ---------- */
@@ -344,8 +344,8 @@ form.invalid .error { visibility: visible; }
   .nav { display: none; }
   .burger { display: block; position: absolute; z-index: 2; right: calc(10 * var(--u)); top: calc(15 * var(--u)); padding: calc(6 * var(--u)); }
   .burger img { width: calc(28 * var(--u)); }
-  .date { left: calc(14 * var(--u)); top: calc(636 * var(--u)); font-size: calc(44 * var(--u)); }
-  .hero .find { left: calc(16 * var(--u)); right: calc(16 * var(--u)); top: calc(706 * var(--u)); height: calc(56 * var(--u)); }
+  .date { left: calc(14 * var(--u)); top: calc(620 * var(--u)); font-size: calc(44 * var(--u)); }
+  .hero .find { left: calc(16 * var(--u)); right: calc(16 * var(--u)); top: calc(690 * var(--u)); height: calc(56 * var(--u)); }
   .find:active { transform: scale(.97); }
 
   .mobile-menu { display: block; position: fixed; z-index: 20; top: 0; bottom: 0; left: 50%; width: calc(390 * var(--u)); margin-left: calc(-195 * var(--u)); background: var(--dark); color: #fff; transform: translateY(-101%); visibility: hidden; transition: transform .25s var(--ease), visibility 0s .25s; overflow-y: auto; }
