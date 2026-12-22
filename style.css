@@ -211,7 +211,7 @@ form.choosing .dropdown { visibility: visible; opacity: 1; transform: none; }
 .empty p { margin-top: calc(6 * var(--u)); }
 .dropdown.none .empty { display: block; }
 .error { position: absolute; top: calc(72 * var(--u)); left: calc(308 * var(--u)); font-size: calc(15 * var(--u)); visibility: hidden; }
-form.invalid input[type=email] { border-color: var(--dark); }
+form.bad-email input[type=email] { border-color: var(--dark); }
 form.invalid .error { visibility: visible; }
 
 /* ---------- 9. организаторам ---------- */

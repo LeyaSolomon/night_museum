@@ -17,6 +17,10 @@ const PAINTINGS = [
 // Список городов в форме «Напомнить о ночи»
 const CITIES = ['Архангельск', 'Барнаул', 'Екатеринбург', 'Казань', 'Краснодар', 'Москва', 'Новосибирск', 'Омск', 'Санкт-Петербург'];
 
+// Куда отправлять заявки из формы «Напомнить о ночи».
+// Вставьте сюда адрес из Formspree, например: 'https://formspree.io/f/abcdwxyz'
+const FORM_URL = '';
+
 /* ============================================================ */
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -286,6 +290,7 @@ options.addEventListener('click', e => {
   const li = e.target.closest('li');
   if (!li) return;
   city.value = li.textContent;
+  resetForm();
   if (phone.matches) renderCities(sheetSearch.value); else choosing(false);
 });
 $('.done').addEventListener('click', () => choosing(false));
@@ -309,21 +314,46 @@ for (const handle of [$('.grip'), $('.sheet-title')]) {
   });
 }
 
-// Пока это только макет: письмо никуда не отправляется
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const email = form.elements.email;
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-  form.classList.toggle('invalid', !ok);
-  if (!ok) return email.focus();
-  send.textContent = 'Готово';
-  send.classList.add('sent');
-});
-form.elements.email.addEventListener('input', () => {
-  form.classList.remove('invalid');
+/* ---------- отправка формы ---------- */
+const errorText = $('.error', form);
+let sending = false;
+function fail(message, field) {
+  errorText.textContent = message;
+  form.classList.add('invalid');
+  form.classList.toggle('bad-email', field === form.elements.email);
+  if (field) field.focus();
+}
+function resetForm() {
+  form.classList.remove('invalid', 'bad-email');
   send.textContent = 'Напомнить';
   send.classList.remove('sent');
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending || send.classList.contains('sent')) return;
+  resetForm();
+  const email = form.elements.email;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return fail('Проверьте адрес почты', email);
+  if (!FORM_URL) return fail('Форма пока не подключена');
+  sending = true;
+  send.textContent = 'Отправляем…';
+  try {
+    const response = await fetch(FORM_URL, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(response.status);
+    send.textContent = 'Готово';
+    send.classList.add('sent');
+  } catch {
+    send.textContent = 'Напомнить';
+    fail('Не отправилось, попробуйте ещё раз');
+  }
+  sending = false;
 });
+form.elements.email.addEventListener('input', resetForm);
 
 /* ---------- почта копируется по клику (на компьютере) ---------- */
 $('.mail').addEventListener('click', async e => {
