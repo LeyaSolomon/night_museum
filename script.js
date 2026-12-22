@@ -3,16 +3,17 @@
    ============================================================ */
 
 // Картины для блока «Случайный экспонат». right — номер верного ответа (0, 1 или 2).
-// h и top подгоняют положение картины в рамке (из макета Figma).
+// h и top подгоняют положение картины в рамке, at — где сначала стоит луч (из макета Figma).
+// У каждой картины два файла: цветной (для луча) и «-dim» (в темноте).
 const PAINTINGS = [
-  { img: 'quiz-oak', color: 'lime', h: 100, top: 0, title: '«Срубленный дуб»', by: 'Иван Шишкин.', museum: '', answers: ['Исаак Левитан', 'Иван Шишкин', 'Виктор Васнецов'], right: 1 },
-  { img: 'quiz-morning', color: 'lime', h: 121.89, top: -21.94, title: '«Утро в сосновом лесу»', by: 'Иван Шишкин и Константин Савицкий, 1889.', museum: 'Третьяковская галерея, Москва', answers: ['Исаак Левитан', 'Шишкин и Савицкий', 'Алексей Саврасов'], right: 1 },
-  { img: 'quiz-wave', color: 'purple', h: 122.42, top: -14.69, title: '«Девятый вал»', by: 'Иван Айвазовский, 1850.', museum: 'Русский музей, Санкт-Петербург', answers: ['Иван Айвазовский', 'Архип Куинджи', 'Алексей Боголюбов'], right: 0 },
-  { img: 'quiz-morozova', color: 'pink', h: 121.83, top: -12.18, title: '«Боярыня Морозова»', by: 'Василий Суриков, 1887.', museum: 'Третьяковская галерея, Москва', answers: ['Илья Репин', 'Виктор Васнецов', 'Василий Суриков'], right: 2 },
-  { img: 'quiz-son', color: 'lime', h: 146.19, top: -8.77, title: '«Возвращение блудного сына»', by: 'Рембрандт ван Рейн, около 1668.', museum: 'Эрмитаж, Санкт-Петербург', answers: ['Питер Пауль Рубенс', 'Рембрандт', 'Караваджо'], right: 1 },
-  { img: 'quiz-barge', color: 'orange', h: 149.56, top: -22.43, title: '«Бурлаки на Волге»', by: 'Илья Репин, 1870–1873.', museum: 'Русский музей, Санкт-Петербург', answers: ['Илья Репин', 'Василий Перов', 'Иван Крамской'], right: 0 },
-  { img: 'quiz-bogatyrs', color: 'lime', h: 118.78, top: 0, title: '«Богатыри»', by: 'Виктор Васнецов, 1881–1898.', museum: 'Третьяковская галерея, Москва', answers: ['Михаил Врубель', 'Николай Рерих', 'Виктор Васнецов'], right: 2 },
-  { img: 'quiz-pompeii', color: 'purple', h: 127.8, top: -19.17, title: '«Последний день Помпеи»', by: 'Карл Брюллов, 1833.', museum: 'Русский музей, Санкт-Петербург', answers: ['Фёдор Бруни', 'Карл Брюллов', 'Александр Иванов'], right: 1 },
+  { img: 'quiz-oak', color: 'lime', at: 0.735, h: 100, top: 0, title: '«Срубленный дуб»', by: 'Иван Шишкин.', museum: '', dim: { h: 100, top: 0 }, answers: ['Исаак Левитан', 'Иван Шишкин', 'Виктор Васнецов'], right: 1 },
+  { img: 'quiz-morning', color: 'lime', at: 0.67, h: 121.89, top: -21.94, title: '«Утро в сосновом лесу»', by: 'Иван Шишкин и Константин Савицкий, 1889.', museum: 'Третьяковская галерея, Москва', answers: ['Исаак Левитан', 'Шишкин и Савицкий', 'Алексей Саврасов'], right: 1 },
+  { img: 'quiz-wave', color: 'lime', at: 0.62, h: 122.42, top: -14.69, title: '«Девятый вал»', by: 'Иван Айвазовский, 1850.', museum: 'Русский музей, Санкт-Петербург', answers: ['Иван Айвазовский', 'Архип Куинджи', 'Алексей Боголюбов'], right: 0 },
+  { img: 'quiz-morozova', color: 'lime', at: 0.679, h: 121.83, top: -12.18, title: '«Боярыня Морозова»', by: 'Василий Суриков, 1887.', museum: 'Третьяковская галерея, Москва', answers: ['Илья Репин', 'Виктор Васнецов', 'Василий Суриков'], right: 2 },
+  { img: 'quiz-son', color: 'lime', at: 0.665, h: 146.19, top: -8.77, title: '«Возвращение блудного сына»', by: 'Рембрандт ван Рейн, около 1668.', museum: 'Эрмитаж, Санкт-Петербург', answers: ['Питер Пауль Рубенс', 'Рембрандт', 'Караваджо'], right: 1 },
+  { img: 'quiz-barge', color: 'lime', at: 0.56, h: 149.56, top: -22.43, title: '«Бурлаки на Волге»', by: 'Илья Репин, 1870–1873.', museum: 'Русский музей, Санкт-Петербург', answers: ['Илья Репин', 'Василий Перов', 'Иван Крамской'], right: 0 },
+  { img: 'quiz-bogatyrs', color: 'lime', at: 0.7, h: 118.78, top: 0, title: '«Богатыри»', by: 'Виктор Васнецов, 1881–1898.', museum: 'Третьяковская галерея, Москва', answers: ['Михаил Врубель', 'Николай Рерих', 'Виктор Васнецов'], right: 2 },
+  { img: 'quiz-pompeii', color: 'lime', at: 0.66, h: 127.8, top: -19.17, title: '«Последний день Помпеи»', by: 'Карл Брюллов, 1833.', museum: 'Русский музей, Санкт-Петербург', answers: ['Фёдор Бруни', 'Карл Брюллов', 'Александр Иванов'], right: 1 },
 ];
 
 // Список городов в форме «Напомнить о ночи»
@@ -74,7 +75,7 @@ document.fonts.ready.then(() => {
       el.classList.add('in');
       if (el.matches('.stat')) countUp($('b', el));
       if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
-      if (el.matches('.quiz')) startQuiz();
+      if (el.matches('.quiz')) { startQuiz(); preload(1); }
     }, share);
   });
 });
@@ -150,14 +151,18 @@ function place(centreAt) {
   light.style.setProperty('--l', left * 100 + '%');
   art.style.setProperty('--cx', (left + w * .5) * 100 + '%');
 }
-// луч догоняет курсор с лёгким опозданием
-function follow() {
-  x += (target - x) * .18;
+// луч мягко догоняет курсор (одинаково на любом экране, 60 или 120 кадров в секунду)
+let last = 0;
+function follow(now) {
+  const dt = last ? Math.min(now - last, 50) : 16;
+  last = now;
+  x += (target - x) * (1 - Math.exp(-dt / 180));
   place(x);
-  frame = Math.abs(target - x) > .001 ? requestAnimationFrame(follow) : 0;
+  if (Math.abs(target - x) > .0005) frame = requestAnimationFrame(follow);
+  else frame = last = 0;
 }
 function moveTo(t) {
-  if (x === null) x = .73;
+  if (x === null) x = PAINTINGS[current].at;
   target = t;
   if (!frame) frame = requestAnimationFrame(follow);
 }
@@ -177,11 +182,18 @@ function show(i) {
   const p = PAINTINGS[current = i];
   quiz.classList.remove('solved');
   quiz.style.setProperty('--beam', `var(--${p.color})`);
-  $$('.art-dim, .light img', art).forEach(img => {
-    img.src = `assets/${p.img}.webp`;
-    img.style.height = p.h + '%';
-    img.style.top = p.top + '%';
+  const dim = $('.art-dim', art);
+  dim.src = `assets/${p.img}-dim.webp`;
+  $('.light img', art).src = `assets/${p.img}.webp`;
+  [[dim, p.dim || p], [$('.light img', art), p]].forEach(([img, at]) => {
+    img.style.height = at.h + '%';
+    img.style.top = at.top + '%';
   });
+  // луч встаёт на своё место для этой картины
+  cancelAnimationFrame(frame);
+  frame = last = 0;
+  x = target = p.at;
+  place(x);
   info.innerHTML = `<p>${HINT}</p>`;
   const box = $('.answers');
   box.innerHTML = '';
@@ -211,21 +223,29 @@ function answer(button, correct) {
   info.innerHTML = `<h3>${p.title}</h3><p>${p.by}<br>${p.museum}</p>`;
 }
 
-async function hint() {
+// подсказка: луч один раз плавно проезжает вправо, влево и возвращается
+function hint() {
   touched = false;
-  await wait(800);
-  if (calm || touched) return;
-  quiz.classList.add('hinting');
-  for (const t of [.73, .92, .5, .73]) {
-    if (touched) break;
-    moveTo(t);
-    await wait(300);
-  }
-  quiz.classList.remove('hinting');
+  setTimeout(() => {
+    if (calm || touched || quiz.classList.contains('solved')) return;
+    const p = PAINTINGS[current];
+    const path = [p.at, .9, .45, p.at], part = 900, start = performance.now();
+    quiz.classList.add('hinting');
+    (function step(now) {
+      if (touched || PAINTINGS[current] !== p) return quiz.classList.remove('hinting');
+      const t = Math.min(Math.max(now - start, 0) / (part * 3), 1) * 3;
+      const i = Math.min(Math.floor(t), 2);
+      const ease = (1 - Math.cos(Math.PI * (t - i))) / 2;
+      x = target = path[i] + (path[i + 1] - path[i]) * ease;
+      place(x);
+      if (t < 3) requestAnimationFrame(step);
+      else quiz.classList.remove('hinting');
+    })(start);
+  }, 500);
 }
 async function startQuiz() {
   quiz.classList.add('dropping');
-  await wait(700);
+  await wait(1100);
   quiz.classList.remove('dropping');
   hint();
 }
@@ -235,13 +255,24 @@ $('.next').addEventListener('click', async () => {
   if (changing) return;
   changing = true;
   quiz.classList.add('leaving', 'dropping');
-  await wait(400);
-  show((current + 1) % PAINTINGS.length);
-  quiz.classList.remove('leaving');
+  const next = (current + 1) % PAINTINGS.length;
+  const loaded = preload(next); // новая картина появляется только загруженной
   await wait(700);
+  await loaded;
+  show(next);
+  quiz.classList.remove('leaving');
+  await wait(1100);
   quiz.classList.remove('dropping');
   changing = false;
+  preload((current + 1) % PAINTINGS.length);
 });
+function preload(i) {
+  return Promise.all(['-dim', ''].map(end => {
+    const img = new Image();
+    img.src = `assets/${PAINTINGS[i].img}${end}.webp`;
+    return img.decode().catch(() => {});
+  }));
+}
 show(0);
 
 /* ---------- вопросы: открыт только один ---------- */
