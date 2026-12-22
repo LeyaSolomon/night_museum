@@ -88,27 +88,35 @@ section[id] { scroll-margin-top: calc(73 * var(--u)); }
 .ray .beam { position: absolute; inset: 0; background: linear-gradient(to top, var(--c) 62%, transparent); }
 .name { position: absolute; left: 50%; bottom: calc(16 * var(--k)); transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; color: var(--dark); font-weight: 600; font-size: calc(26 * var(--k)); line-height: 1; letter-spacing: -.02em; }
 .count { display: block; margin-top: calc(8 * var(--k)); text-align: center; white-space: nowrap; font-size: calc(14 * var(--k)); }
+@media (hover: hover) {
+  .city { transition: opacity .25s; }
+  .ray { transition: height .25s var(--ease); }
+  .rays:hover .city { opacity: .7; }
+  .rays .city:hover { opacity: 1; }
+  .city:hover .ray { height: calc((var(--h) + 16) * var(--k)); }
+}
 .rays.filtering .city { opacity: .25; }
 .rays.filtering .city.match { opacity: 1; }
 .cities .btn { transition: none; }
 
 /* ---------- 4. год назад ---------- */
-.year { height: calc(1670 * var(--u)); background: var(--dark); color: #fff; }
-.year .title { top: calc(62 * var(--u)); }
+.year { height: calc(1573 * var(--u)); background: var(--dark); color: #fff; }
+.year .title { top: calc(9 * var(--u)); }
 .year .cap img { height: calc(73 * var(--u)); margin-top: calc(-4 * var(--u)); }
-.year .cap .beam { left: calc(var(--x) * var(--u) * -1); right: auto; width: calc(241 * var(--u)); }
+.year .cap .beam { left: calc(var(--x) * var(--u) * -1); right: auto; width: calc(272 * var(--u)); }
 .stat { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(354 * var(--u)); }
 .photo { position: relative; height: calc(var(--h) * var(--u)); overflow: hidden; background: var(--dark); isolation: isolate; }
-.photo img, .photo i { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo img, .photo i { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--ih, var(--h)) * var(--u)); object-fit: cover; }
 .photo .tint { background: var(--c); mix-blend-mode: multiply; }
 .photo .dark { background: var(--dark); mix-blend-mode: lighten; }
-.photo .fade { height: 50%; bottom: auto; background: linear-gradient(var(--dark), transparent); }
-.photo b { position: absolute; left: calc(20 * var(--u)); bottom: calc(16 * var(--u)); font-weight: 600; font-size: calc(76 * var(--u)); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.photo .fade { height: calc(var(--ih, var(--h)) * var(--u) / 2); background: linear-gradient(var(--dark), transparent); }
+.photo b { position: absolute; left: calc(20 * var(--u)); bottom: calc(var(--b, 16) * var(--u)); font-weight: 600; font-size: calc(76 * var(--u)); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .stat figcaption { padding: calc(8 * var(--u)) calc(22 * var(--u)) 0; font-size: calc(20 * var(--u)); }
-.shots { position: absolute; left: 0; right: 0; top: calc(876 * var(--u)); height: calc(712 * var(--u)); }
+.shots { position: absolute; left: 0; right: 0; top: calc(798 * var(--u)); height: calc(712 * var(--u)); }
 .shot { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(668 * var(--u)); height: calc(352 * var(--u)); overflow: hidden; }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
 .shot img.over { width: 108.5%; height: 137.2%; left: -2%; top: -35.8%; right: auto; bottom: auto; }
+.shot:hover img { transform: scale(1.04); }
 .shot img[src$="night-sphere.webp"] { object-position: top; }
 
 /* ---------- 5. готовимся ---------- */
@@ -290,6 +298,12 @@ form.invalid .error { visibility: visible; }
 .js .lead.in span { opacity: 1; transform: none; transition: .4s var(--ease) calc(var(--line) * .08s); }
 
 
+.js .stat .photo { clip-path: inset(0 0 100% 0); }
+.js .stat.in .photo { clip-path: inset(0); transition: clip-path var(--d) var(--ease); }
+.js .shot { opacity: 0; }
+.js .shots.in .shot { opacity: 1; transition: opacity .4s; }
+.js .shots.in .shot:nth-child(n+3) { transition-delay: .4s; }
+
 .js .card { opacity: 0; transform: translateY(24px); }
 .js .rubric.in .card { opacity: 1; transform: none; transition: .45s var(--ease) calc(var(--i) * .08s + .5s); }
 
@@ -382,9 +396,13 @@ form.invalid .error { visibility: visible; }
   .year .cap .beam { left: auto; right: 0; width: calc(100% + 48 * var(--u)); }
   .stat { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(193 * var(--u)); }
   .photo { height: calc(var(--mh) * var(--u)); }
+  .photo img, .photo i { height: 100%; }
+  .photo .fade { height: 50%; }
+  .js .stat .photo { transition-duration: .7s; }
   .photo b { left: calc(12 * var(--u)); bottom: calc(12 * var(--u)); font-size: calc(42 * var(--u)); }
   .stat figcaption { padding: calc(10 * var(--u)) calc(14 * var(--u)) 0; font-size: calc(15 * var(--u)); }
   .shots { top: calc(834 * var(--u)); height: calc(200 * var(--u)); display: flex; gap: calc(8 * var(--u)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 calc(16 * var(--u)); padding: 0 calc(16 * var(--u)); scrollbar-width: none; }
+  .js .shot { opacity: 1; }
   .shot { position: relative; left: 0; top: 0; flex: none; width: calc(300 * var(--u)); height: calc(200 * var(--u)); scroll-snap-align: start; }
 
   .prepare { padding: calc(56 * var(--u)) 0 calc(36 * var(--u)); }

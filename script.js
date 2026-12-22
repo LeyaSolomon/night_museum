@@ -72,11 +72,24 @@ document.fonts.ready.then(() => {
     const share = el.classList.contains('footer') && phone.matches ? .5 : .25;
     onSeen(el, () => {
       el.classList.add('in');
+      if (el.matches('.stat')) countUp($('b', el));
       if (el.matches('.rubric')) { if (phone.matches) swapFont($('.cap', el)); }
       if (el.matches('.quiz')) startQuiz();
     }, share);
   });
 });
+
+// числа «год назад» считаются от нуля
+function countUp(b) {
+  if (calm) return;
+  const end = +b.dataset.count, start = performance.now();
+  const fmt = n => end > 9999 ? n.toLocaleString('ru-RU') : String(n);
+  (function step(now) {
+    const t = Math.min((now - start) / 1200, 1);
+    b.textContent = fmt(Math.round(end * (1 - (1 - t) ** 3)));
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
 
 // первая буква рубрики быстро меняет три шрифта
 async function swapFont(cap) {
