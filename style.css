@@ -93,7 +93,9 @@ section, header, footer { position: relative; }
 
 /* ---------- 4. год назад ---------- */
 .year { height: calc(1752 * var(--u)); background: var(--dark); color: #fff; }
-.year .title { top: calc(86 * var(--u)); }
+.year .title { top: calc(110 * var(--u)); }
+.year .cap img { height: calc(73 * var(--u)); margin-top: calc(-4 * var(--u)); }
+.year .cap .beam { left: calc(var(--x) * var(--u) * -1); right: auto; width: calc(243 * var(--u)); }
 .stat { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(354 * var(--u)); }
 .photo { position: relative; height: calc(var(--h) * var(--u)); overflow: hidden; background: var(--dark); isolation: isolate; }
 .photo img, .photo i { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -230,11 +232,11 @@ form.invalid .error { visibility: visible; }
 
 /* ---------- 10. партнёры ---------- */
 .partners { height: calc(536 * var(--u)); padding-top: calc(93 * var(--u)); }
-.logos a { position: absolute; top: calc(208 * var(--u)); width: calc(250 * var(--u)); transition: transform .2s; }
+.logos a { position: absolute; top: calc(223 * var(--u)); width: calc(250 * var(--u)); transition: transform .2s; }
 .logos img { width: 100%; }
-.logos .ok { left: calc(193 * var(--u)); }
-.logos .ministry { left: calc(533 * var(--u)); top: calc(185 * var(--u)); width: calc(295 * var(--u)); }
-.logos .vk { left: calc(918 * var(--u)); }
+.logos .ok { left: calc(234 * var(--u)); }
+.logos .ministry { left: calc(574 * var(--u)); top: calc(200 * var(--u)); width: calc(295 * var(--u)); }
+.logos .vk { left: calc(959 * var(--u)); }
 @media (hover: hover) { .logos a:hover { transform: scale(1.04); } }
 
 /* ---------- 11. контакты ---------- */
@@ -377,6 +379,8 @@ form.invalid .error { visibility: visible; }
 
   .year { height: calc(1090 * var(--u)); }
   .year .title { top: calc(56 * var(--u)); }
+  .year .cap img { height: 100%; margin-top: 0; }
+  .year .cap .beam { left: auto; right: 0; width: calc(100% + 48 * var(--u)); }
   .stat { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); width: calc(193 * var(--u)); }
   .photo { height: calc(var(--mh) * var(--u)); }
   .photo b { left: calc(12 * var(--u)); bottom: calc(12 * var(--u)); font-size: calc(42 * var(--u)); }
