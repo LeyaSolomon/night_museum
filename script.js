@@ -43,7 +43,8 @@ addEventListener('resize', setUnit);
 
 /* ---------- текст «О Ночи музеев» по строкам ---------- */
 const leads = $$('.lead');
-leads.forEach(p => { p.innerHTML = p.textContent.trim().split(/[ \t\r\n]+/).map(w => `<span>${w}</span>`).join(' '); });
+leads.forEach(p => { // переносы строк из макета (<br>) сохраняются
+  p.innerHTML = [...p.childNodes].map(n => n.nodeName === 'BR' ? n.outerHTML : n.textContent.trim().split(/[ \t\r\n]+/).map(w => `<span>${w}</span>`).join(' ')).join(' '); });
 function markLines() {
   leads.forEach(p => {
     let line = -1, last = -1;

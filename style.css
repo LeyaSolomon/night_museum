@@ -71,10 +71,10 @@ section[id] { scroll-margin-top: calc(73 * var(--u)); }
 .find:hover { background: #fff; }
 
 /* ---------- 2. о Ночи музеев ---------- */
-.about { height: calc(697 * var(--u)); }
+.about { height: calc(582 * var(--u)); }
 .about .title { top: calc(87 * var(--u)); }
-.lead { position: absolute; left: calc(424 * var(--u)); top: calc(234 * var(--u)); width: calc(855 * var(--u)); font-size: calc(36 * var(--u)); line-height: 1.25; letter-spacing: -.02em; }
-.lead.second { top: calc(447 * var(--u)); width: calc(949 * var(--u)); }
+.lead { position: absolute; left: calc(424 * var(--u)); top: calc(234 * var(--u)); width: calc(855 * var(--u)); font-size: calc(30 * var(--u)); line-height: 1.25; letter-spacing: -.02em; }
+.lead.second { top: calc(391 * var(--u)); width: calc(949 * var(--u)); }
 .lead span { display: inline-block; }
 
 /* ---------- 3. города (без анимаций) ---------- */
